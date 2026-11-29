@@ -2,6 +2,7 @@
 
 | Folder | Zawartość |
 |---|---|
+| `wlasna-aplikacja/` | uniwersalna prezentacja „Własna aplikacja pod Twoją marką”, PDF do wysłania i PowerPoint z notatkami prowadzącego |
 | `szablon/` | `Diecik Presentation Template.pptx` — szablon decka |
 | `fabryka-ruchu/` | deck „Aplikacja pod Waszą marką” (PPTX, PDF), makiety, zrzuty aplikacji, pliki marki klienta |
 | `michalina-gamon/` | deck „Aplikacja pod Twoją marką” (PPTX, PDF), makiety, zrzuty, `marka/brand.json` |
