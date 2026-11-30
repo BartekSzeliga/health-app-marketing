@@ -7,6 +7,27 @@ Format wpisu: **data — temat.** Co się stało (jego słowa, jeśli są). → 
 
 ## 2026-11
 
+- **29.11 — mail partnerski: za krótki opis produktu i zbyt sztywna oferta.** („Diecik w skrócie chcialbym zebys bardziej rozbudowal”,
+  „postaw duzo wiekszy nacisk na specjalistow”, „chodzi o to zeby pokazac jak bardzo to jest rozbudowane i dojrzale”, „to nie propozycja
+  bo nawet sam nie wiem co chce zaproponowac raczej to jest badanie czy byliby zainteresowani”) Druga wersja opisywała Diecika
+  w czterech punktach jak aplikację dla konsumenta i podawała gotowe warunki współpracy.
+  → W wiadomości do partnera pokazujemy cały zakres produktu: osoba indywidualna, specjalista (główny nacisk: panel, pary, tryb firmy,
+  aplikacja pod własną marką i budowanie marek specjalistów), integracje (Garmin, Polar, Apple Health, Health Connect), panel
+  administracyjny, gotowe treści i wersje językowe. Doświadczenie Bartosza (m.in. HBO Max, DSV) łączymy z jakością wykonania:
+  testy automatyczne, automatyczne wdrożenia, infrastruktura opisana kodem. Dopóki Bartosz nie ustali warunków, końcowa część bada
+  zainteresowanie i wymienia możliwe modele bez stawek i zasad rozliczenia; do tej części dajemy 2–3 warianty do wyboru.
+  Powód „dlaczego teraz” (przed pierwszą kampanią, zanim pojawi się baza klientów) podajemy wprost. Wiadomość zaprasza do
+  sprawdzenia panelu specjalisty i aplikacji mobilnej.
+- **29.11 — mail z propozycją współpracy dla WK DZIK odrzucony.** („wiadomosc ma byc profesjonalna i marketingowa to co stworzyl
+  poprzedni model to jakas desperacja”) Pierwsza wersja zaczynała się od „Cześć” i od tłumaczenia, że to nie prośba o sponsoring.
+  Pisała o tym, czego Bartoszowi brakuje („Wy macie to, czego mi brakuje”, „bardziej pasuje do Waszej marki niż do mnie”),
+  wspominała o trwających testach i wyliczała ustępstwa („jestem otwarty na każdą formę”).
+  → Wiadomość do partnera lub klienta biznesowego piszemy jak ofertę. Forma oficjalna („Dzień dobry”, „Państwo”). Pierwsze zdania
+  mówią, co zyskuje adresat; potem produkt w liczbach, doświadczenie autora i konkretna propozycja z jednym wezwaniem do spotkania.
+  Powód propozycji podajemy jako decyzję biznesową (gotowy produkt i marka z zasięgiem), a nie jako brak budżetu lub zasięgu.
+  Elastyczność pokazujemy jako nazwane modele współpracy. Nie piszemy, czym wiadomość nie jest, nie umniejszamy
+  produktu ani autora i nie wspominamy o niedokończonych pracach. Argumenty bierzemy z własnych materiałów adresata
+  (u WK DZIK: e-book „Fundamenty”, blog o liczeniu kalorii, ranking Ława WK) oraz z faktów sprawdzonych w kodzie lub bazie.
 - **19.11 — obsada na rynek polski.** („to na polske czyli tylko opcja b wchodzi w gre”) Z trzech kandydatek do roli dietetyczki
   dwie nie pasowały do rynku, na który idzie reklama, więc Bartosz miał w praktyce jedną opcję zamiast trzech.
   → Reklamy Diecika idą do odbiorców w Polsce. Osoby na zdjęciach i nagraniach dobieraj tak, żeby odbiorca widział w nich
