@@ -134,7 +134,12 @@ Przy każdej firmie, już przy pierwszej wysyłce:
   - zakładki po polsku z tłumaczeniem;
   - usługi zewnętrzne: nasz backend, Keycloak, Google jako opcja logowania, Expo Update; bez płatności i AI;
   - region: tylko Polska;
-  - informację, że to nie wyrób medyczny.
+  - informację, że to nie wyrób medyczny;
+  - **źródła treści** (Apple dopytało o nie Forma Studio 30.11.2026, 2.1 „Where is the content and information in the app sourced from?”):
+    - plany, ankiety i wiadomości pisze specjalista firmy w panelu Diecik, a aplikacja je tylko wyświetla;
+    - przepisy i szablony diet pisze zespół Diecik; zdjęcia przepisów oraz miniatury i animacje ćwiczeń zrobił Diecik, w dużej części generatorami obrazu i wideo AI;
+    - produkty i wartości odżywcze pochodzą z bazy Diecik (Open Food Facts i dane z etykiet);
+    - waga, pomiary i wiadomości pochodzą od użytkownika; HealthKit nie jest używany; nie ma treści innych wydawców ani AI działającego w aplikacji.
 - **Attachment:** dołącz nagranie ekranu. Ma zaczynać się od uruchomienia aplikacji i pokazywać:
   - logowanie;
   - połączenie z firmą;
@@ -213,6 +218,20 @@ Klient potwierdza zaproszenie na stronie z logo firmy, pobiera aplikację i łą
 | Firma dodaje logo (PNG/JPG) w Ustawieniach firmy i e-mail kontaktowy — bez logo mail pokaże samą nazwę | firma | 2 min |
 | Admin → Organizacje → firma → Aplikacja mobilna firmy: wpisz „Link w App Store” (https://apps.apple.com/…) i „Link w Google Play” (https://play.google.com/…) → Zapisz aplikację. Inne adresy są odrzucane | agent | 1 min |
 | Do czasu wpisania linków mail i strona akceptacji nie pokazują przycisków pobrania (tekst: „Link do aplikacji przekaże Ci firma”) | — | — |
+
+## 8. Dietetyk lub trener solo (JDG albo osoba prywatna) — wnioski z 30.11.2026
+Forma Studio zostało wycofane z review 30.11.2026, a demo zostaje w TestFlight. Apple zapytało o źródła treści, a uczciwa odpowiedź („studio nie istnieje, to nasze demo”) kończy się odrzuceniem z punktu 2.2, bo dema nie należą do App Store.
+Prawdziwego klienta ten problem nie dotyczy: ma prawdziwych klientów i sam pisze treści. Przy specjaliście solo trzeba jednak pamiętać o poniższym.
+
+- **Notatka:** od pierwszej wysyłki zawiera źródła treści (sekcja 6b). Konto do review opisz wprost jako „demo client account prepared for App Review”. Dopisz zdanie: „Built by Diecik (Bartosz Szeliga) for <klient>, published on <klient>'s own developer account.”
+- **Apple, konto indywidualne:** JDG zakłada konto jako osoba prywatna, bo Apple nie przyjmuje jednoosobowej działalności jako organizacji. W sklepie sprzedawcą jest wtedy imię i nazwisko klienta, a nazwa aplikacji może być marką. D-U-N-S nie jest potrzebny.
+- **Apple, dostęp Bartosza:** na koncie indywidualnym dodany użytkownik ma dostęp tylko do App Store Connect. Nie należy do zespołu i nie ma dostępu do certyfikatów. **Do sprawdzenia przy pierwszym takim kliencie:** czy EAS utworzy certyfikat i profil z klucza API App Store Connect wygenerowanego przez klienta. Jeśli nie, klient raz loguje się przy `eas credentials` i sam wpisuje hasło oraz kod 2FA.
+- **Apple, dane publiczne (DSA):** jako przedsiębiorca klient musi podać adres, telefon i e-mail, a Apple pokazuje je publicznie na stronie aplikacji w UE. Uprzedź specjalistę pracującego z domu, że jego adres będzie widoczny.
+- **Google, konto osobiste:** jeśli klient nie ma konta organizacji, przed produkcją musi przeprowadzić test zamknięty: co najmniej 12 testerów przez 14 dni bez przerwy. Ten wymóg dotyczy kont osobistych utworzonych po 13.11.2023. Testerami mogą być jego klienci. Do harmonogramu doliczamy 2–3 tygodnie. **Do sprawdzenia:** czy JDG z numerem D-U-N-S dostanie konto organizacji, które tego testu nie wymaga.
+- **Szablon (4.2.6) i spam (4.3):** aplikacja z szablonu przejdzie tylko wtedy, gdy wysyła ją dostawca treści, czyli z konta klienta. Wspólny kod jest w porządku, ale nazwa, logo i dane muszą być klienta. Nigdy nie wysyłamy aplikacji klienta z konta Bartosza. Apple nie potwierdziło tego modelu oficjalnie: opieramy się na brzmieniu wytycznych i wątkach na forum.
+- **Prawa do treści (5.2.1):** w aplikacji klienta są przepisy, zdjęcia i animacje ćwiczeń Diecika. Umowa musi dawać klientowi licencję na ich wyświetlanie w jego aplikacji. Trzymaj w gotowości pismo z tą zgodą na wypadek, gdyby Apple o nią poprosiło. W notatce nie piszemy, że wszystkie treści tworzy klient: te same zdjęcia przepisów są w publicznej aplikacji Diecik innego sprzedawcy, więc wyglądałoby to na skopiowane treści. Wzór zdania: „Diet plans, workouts, questionnaires and messages are written by <klient> in the Diecik panel. Recipes, recipe photos, the exercise library and food data come from the Diecik platform, which <klient> uses under a licence agreement with Diecik (Bartosz Szeliga). We can provide the licence on request.”
+- **Mała grupa klientów (3.2):** jeśli Apple uzna aplikację za przeznaczoną dla wąskiego grona, wyjściem jest dystrybucja niepubliczna (Unlisted, link bezpośredni). Wniosek można złożyć dopiero po wysłaniu aplikacji do review, a decyzji nie da się cofnąć.
+- **Nasze demo:** tylko TestFlight (publiczny link wymaga Beta App Review, a build wygasa po 90 dniach) i wewnętrzna ścieżka testów Google. Nie wysyłamy go do App Store ani do produkcji w Google Play.
 
 ## Pomiar czasu (pierwszy przebieg, 2026-11-18/19)
 - Start: 23:38 (credentials Apple przez Bartosza) · stan końcowy: 00:42 → **~65 min pracy agenta** z nauką UI.
