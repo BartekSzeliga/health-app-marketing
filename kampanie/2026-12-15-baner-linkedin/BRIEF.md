@@ -50,6 +50,11 @@ Zgoda nie obejmuje wgrania banera na LinkedIna.
 - Wersja polska (`01-Polski`, rekomendowana: odbiorcy w Polsce) albo angielska (`02-Angielski`: angielski jest językiem
   domyślnym strony). LinkedIn pokazuje jedną okładkę dla obu wersji językowych. Ekrany produktu są w obu po polsku.
 
-## Po wgraniu (wymaga osobnej zgody)
+## Po wgraniu
 
-- Obejrzeć stronę na komputerze i w aplikacji mobilnej LinkedIn; jeśli telefon przycina inaczej, niż założyłem, poprawić układ.
+- 15.12.2026, po „tak” Bartosza na pytanie o wgranie polskiej wersji: `Grafika-01-Polski-baner-linkedin.jpg` wgrana jako
+  okładka strony, w edytorze LinkedIna bez przycinania, filtrów i korekt. LinkedIn potwierdził „Cover image updated”.
+- Na komputerze („View as member”) okładka ma 804 × 134 px, widać cały baner, logo nie zasłania napisów; LinkedIn
+  podaje tam własną kopię 1128 × 191 px. Wylogowany gość dostaje nową okładkę pod `www` i `pl.linkedin.com`.
+- Niesprawdzone: aplikacja mobilna LinkedIn. Jeśli telefon przycina inaczej, niż założyłem, układ trzeba poprawić w nowej kampanii.
+- Status paczki w narzędziu zostaje „do akceptacji”, dopóki Bartosz nie powie, że ją akceptuje.

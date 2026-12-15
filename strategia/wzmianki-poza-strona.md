@@ -82,8 +82,9 @@ Punkty 8–10 nie mają terminu.
 - Bez zmian zostały: nazwa, adres profilu, logo, branża („Wellness and Fitness Services”), wielkość (0–1) i typ firmy
   („Self Employed”), przycisk wiadomości.
 - Lokalizacja dodana 15.12.2026 za zgodą Bartosza: „Świlcza, PL”, siedziba główna, bez ulicy i kodu pocztowego.
-- Baner: na stronie jest nadal domyślny. Gotowy baner (wersja polska i angielska) czeka na akceptację Bartosza
-  w `kampanie/2026-12-15-baner-linkedin`; wgranie wymaga jego osobnej zgody.
+- Baner: wersja polska wgrana 15.12.2026 za zgodą Bartosza jako okładka strony, bez przycinania
+  (plik `kampanie/2026-12-15-baner-linkedin/DO_WGRANIA/Grafika-01-Polski-baner-linkedin.jpg`). Wersja angielska
+  leży w tej samej paczce jako wariant. Wylogowany gość widzi nową okładkę pod oboma adresami strony.
 - Nieuzupełnione, do decyzji Bartosza: telefon, rok założenia, domena e-mail.
 - Wylogowany gość i wyszukiwarki widzą pod adresem `pl.linkedin.com` polskie hasło i opis, a pod `www.linkedin.com`
   angielskie; w danych strukturalnych strony LinkedIn jest powiązanie z `https://diecik.com`.
