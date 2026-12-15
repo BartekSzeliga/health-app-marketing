@@ -98,6 +98,31 @@
           "plik": "src/features/trainer/components/TrainerDietTemplateSummary.tsx"
         }
       ]
+    },
+    {
+      "id": "03-Baner-strony",
+      "nazwa": "Baner strony firmowej na LinkedInie",
+      "etykieta": "Dla dietetyków",
+      "naglowek": [
+        "Jadłospis w panelu,",
+        "plan w aplikacji"
+      ],
+      "tresc": [
+        "Podopieczny ma go w swoim telefonie."
+      ],
+      "uklad": "panel+telefon",
+      "panel": "panelJadlospis",
+      "ekran": "telefonKlienta",
+      "formaty": [
+        "baner-linkedin"
+      ],
+      "dowody": [
+        {
+          "twierdzenie": "Podopieczny widzi opublikowany plan w zakładce Od specjalisty w aplikacji.",
+          "repo": "health-app-mobile",
+          "plik": "src/screens/diet/DietDayScreen.tsx"
+        }
+      ]
     }
   ],
   "uwagi": [

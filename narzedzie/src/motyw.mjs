@@ -11,6 +11,8 @@ export const DIECIK = {
   id: 'diecik',
   nazwa: 'Diecik',
   logo: path.join(REPO, 'marka/logo/diecik-icon.png'),
+  // Logo z nazwą: tak wygląda kafelek logo na stronie firmowej (podgląd banera „na stronie”).
+  logoStrony: path.join(REPO, 'marka/logo/diecik-logo.png'),
   kolory: {
     pine: '#153630', cream: '#F6F5EF', lime: '#DAF2A5', mint: '#E3F0DD', ink: '#18372F', muted: '#53645A',
     przycisk: '#DAF2A5', naPrzycisku: '#18372F', strzalka: '#153630',

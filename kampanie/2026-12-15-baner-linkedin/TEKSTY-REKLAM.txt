@@ -1,0 +1,23 @@
+Diecik · teksty postów · 15.12.2026
+Kampania: Diecik — baner strony firmowej na LinkedInie
+Status: do akceptacji Bartosza. Bez wgrania i publikacji.
+Liczby w nawiasach to znaki ze spacjami; nie kopiuj ich do reklamy.
+
+strona: https://www.linkedin.com/company/diecik
+
+01 — BANER PO POLSKU (REKOMENDOWANY)
+Pliki: Grafika-01-Polski-baner-linkedin.jpg.
+
+02 — BANER PO ANGIELSKU (WARIANT)
+Pliki: Grafika-02-Angielski-baner-linkedin.jpg.
+
+Zakres przekazu:
+- Baner to okładka strony firmowej, nie reklama: nie ma przycisku ani ceny.
+Ceny i opłaty sklepów są w opisie strony na LinkedInie.
+- LinkedIn pokazuje jedną okładkę dla obu wersji językowych strony. Wersja
+polska jest rekomendowana (odbiorcy w Polsce), angielska jest wariantem do
+wyboru; ekrany produktu są w obu po polsku.
+- Wymiary: 3024 × 512 px, czyli zalecane przez LinkedIn 1512 × 256 px w
+podwójnej gęstości. Kafelek logo strony zasłania lewy dolny róg, a aplikacja
+mobilna może przyciąć boki okładki, dlatego napisy stoją między 30% a 80%
+szerokości banera.

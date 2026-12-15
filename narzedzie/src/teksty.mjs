@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { PRODUKT, uruchom } from './wspolne.mjs';
+import { BANERY } from './kampania.mjs';
 
 const ETYKIETY = { glowny: 'Tekst główny', krotki: 'Krótki wariant', naglowek: 'Nagłówek', opis: 'Opis', hashtagi: 'Hashtagi' };
 const STATUSY = { SZKIC: 'szkic roboczy', DO_AKCEPTACJI: 'do akceptacji Bartosza. Bez wgrania i publikacji', ZAAKCEPTOWANE: 'zaakceptowane przez Bartosza' };
@@ -105,7 +106,9 @@ export function readme(k, pliki, status, nazwaZip) {
   const filmy = pliki.filter((p) => p.rodzaj === 'film');
   const grafiki = pliki.filter((p) => p.rodzaj === 'grafika');
   const karty = pliki.filter((p) => p.rodzaj === 'karuzela');
-  const w = [`# ${k.nazwa}`, '', `${dataPl(k.data)}. Status: **${STATUSY[status] ?? status}**. Niczego nie wgrano do Meta ani nie opublikowano.`, '',
+  // Paczka z samym banerem strony nie idzie do Menedżera reklam, tylko na stronę firmową w serwisie.
+  const samBaner = pliki.length > 0 && pliki.every((p) => BANERY[p.format]);
+  const w = [`# ${k.nazwa}`, '', `${dataPl(k.data)}. Status: **${STATUSY[status] ?? status}**. Niczego nie wgrano ${samBaner ? '' : 'do Meta '}ani nie opublikowano.`, '',
     `W \`DO_WGRANIA\` jest ${pliki.length} plików:`, ''];
   if (filmy.length) w.push(`- ${filmy.length} × film ${filmy[0].szerokosc} × ${filmy[0].wysokosc}, 9:16: ${filmy.map((f) => `\`${f.nazwa}\` (${f.sekundy} s)`).join(', ')};`);
   if (grafiki.length) w.push(`- ${grafiki.length} × grafika: ${[...new Set(grafiki.map((g) => `${g.szerokosc} × ${g.wysokosc}`))].join(', ')};`);
@@ -114,7 +117,9 @@ export function readme(k, pliki, status, nazwaZip) {
     nazwaZip ? `ZIP \`${nazwaZip}\` zawiera pliki do wgrania, teksty, opis i manifest.` : '', '',
     '## Pliki paczki', '', '- `TEKSTY-REKLAM.txt` — teksty i nagłówki z licznikami znaków;', '- `ZRODLA.txt` — pochodzenie ekranów, dowody twierdzeń, obróbka, muzyka;',
     '- `manifest.json` — parametry i sumy kontrolne każdego pliku, wyniki kontroli;', '- `kampania.json` — definicja kampanii, z której narzędzie odtwarza całą paczkę.', '',
-    '## Przed wgraniem', '', 'Obejrzyj gotowe materiały i sprawdź w Menedżerze reklam podgląd każdego umiejscowienia. Sam eksport nie gwarantuje dostępności ani dostarczania we wszystkich umiejscowieniach. Kontrola techniczna plików to nie ocena skuteczności reklamy.');
+    '## Przed wgraniem', '', samBaner
+      ? 'Obejrzyj podgląd banera w układzie strony (`qa/grafiki/*-na-stronie.jpg`). Po wgraniu sprawdź stronę na komputerze i w aplikacji mobilnej serwisu: okładka może zostać przycięta, a logo strony zasłania jej lewy dolny róg.'
+      : 'Obejrzyj gotowe materiały i sprawdź w Menedżerze reklam podgląd każdego umiejscowienia. Sam eksport nie gwarantuje dostępności ani dostarczania we wszystkich umiejscowieniach. Kontrola techniczna plików to nie ocena skuteczności reklamy.');
   if (k.uwagi.length) w.push('', '## Zakres przekazu', '', ...k.uwagi.map((uwaga) => `- ${uwaga}`));
   return `${w.filter((linia) => linia !== null).join('\n').replace(/\n{3,}/g, '\n\n').trimEnd()}\n`;
 }

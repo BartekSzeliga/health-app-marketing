@@ -4,6 +4,7 @@ import path from 'node:path';
 import { createCanvas, loadImage, wczytajObraz } from './plotno.mjs';
 import { NARZEDZIE, PRODUKT, czytajJson, ffmpeg, ffprobe, sha256, uruchom, wzgledna } from './wspolne.mjs';
 import { renderujWszystkie } from './grafika.mjs';
+import { BANERY } from './kampania.mjs';
 import { przygotujFilm, stempleScen } from './film.mjs';
 
 const lista = (wartosc) => (wartosc === undefined || wartosc === null ? [] : Array.isArray(wartosc) ? wartosc : [wartosc]);
@@ -69,7 +70,9 @@ export async function sprawdzKampanie(k, { katalogQa, zFilmami = true } = {}) {
   for (const temat of k.tematy) {
     const zestaw = k.typ === 'post' ? limity.post : limity.reklama;
     for (const [pole, wartosc] of Object.entries(temat.teksty ?? {})) dlugosc(`temat ${temat.id}.teksty.${pole}`, wartosc, zestaw[pole]);
-    if (!temat.teksty || !Object.keys(temat.teksty).length) uwagi.push(`temat ${temat.id}: brak tekstów do wklejenia (pole "teksty")`);
+    // Baner strony nie ma pól do wklejenia: cały przekaz stoi na grafice.
+    const samBaner = temat.formaty.length > 0 && temat.formaty.every((format) => BANERY[format]);
+    if (!samBaner && (!temat.teksty || !Object.keys(temat.teksty).length)) uwagi.push(`temat ${temat.id}: brak tekstów do wklejenia (pole "teksty")`);
   }
   if (k.karuzela) {
     dlugosc('karuzela.tekstGlowny', k.karuzela.tekstGlowny, limity.karuzela.tekstGlowny);
@@ -225,14 +228,14 @@ export async function sprawdzFilm(k, film, plik, katalogQa, { wymiary = null, ok
   };
 }
 
-/** Kontrola zapisanej grafiki: nagłówek JPEG, wymiary po zdekodowaniu, rozmiar. */
+/** Kontrola zapisanej grafiki: nagłówek JPEG, wymiary po zdekodowaniu, rozmiar (Meta: 30 MB; baner: limit serwisu). */
 export async function sprawdzGrafike(k, zapis, oczekiwane) {
   const bufor = await fsp.readFile(zapis.plik);
   const obraz = await loadImage(bufor);
   const kontrole = {
     jpeg: bufor[0] === 0xff && bufor[1] === 0xd8,
     wymiary: obraz.width === oczekiwane[0] && obraz.height === oczekiwane[1],
-    rozmiar: bufor.length < 30 * 1024 * 1024,
+    rozmiar: bufor.length < (BANERY[zapis.format]?.maksMB ?? 30) * 1024 * 1024,
   };
   return {
     plik: wzgledna(k.katalog, zapis.plik), nazwa: zapis.nazwa, rodzaj: zapis.rodzaj, temat: zapis.temat, format: zapis.format,

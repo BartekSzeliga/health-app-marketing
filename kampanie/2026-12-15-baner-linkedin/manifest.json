@@ -1,0 +1,67 @@
+{
+  "kampania": "Diecik — baner strony firmowej na LinkedInie",
+  "id": "2026-12-15-baner-linkedin",
+  "data": "2026-12-15",
+  "typ": "post",
+  "odbiorca": "specjalista",
+  "cel": "okładka strony firmowej linkedin.com/company/diecik; wgranie wymaga osobnej zgody Bartosza",
+  "motyw": "diecik",
+  "status": "DO_AKCEPTACJI",
+  "utworzono": "2026-12-15T11:06:51.003Z",
+  "wgraneDoMeta": false,
+  "opublikowane": false,
+  "liczby": {
+    "filmy": 0,
+    "grafiki": 2,
+    "kartyKaruzeli": 0
+  },
+  "pliki": [
+    {
+      "plik": "DO_WGRANIA/Grafika-01-Polski-baner-linkedin.jpg",
+      "nazwa": "Grafika-01-Polski-baner-linkedin.jpg",
+      "rodzaj": "grafika",
+      "temat": "01-Polski",
+      "format": "baner-linkedin",
+      "sha256": "97d8368bdaf21da3d440e2d329b8852307ccee9ce4b5e5d20d5f29da1db04fae",
+      "bajty": 201799,
+      "szerokosc": 3024,
+      "wysokosc": 512,
+      "kontrole": {
+        "jpeg": true,
+        "wymiary": true,
+        "rozmiar": true
+      },
+      "zaliczone": true
+    },
+    {
+      "plik": "DO_WGRANIA/Grafika-02-Angielski-baner-linkedin.jpg",
+      "nazwa": "Grafika-02-Angielski-baner-linkedin.jpg",
+      "rodzaj": "grafika",
+      "temat": "02-Angielski",
+      "format": "baner-linkedin",
+      "sha256": "d87de5d03e773dd59abfd856db3c4ce3dc593293515c400ecb00cabefc975d0d",
+      "bajty": 207058,
+      "szerokosc": 3024,
+      "wysokosc": 512,
+      "kontrole": {
+        "jpeg": true,
+        "wymiary": true,
+        "rozmiar": true
+      },
+      "zaliczone": true
+    }
+  ],
+  "kolejnoscKaruzeli": [],
+  "teksty": "TEKSTY-REKLAM.txt",
+  "zrodla": "ZRODLA.txt",
+  "autentycznyInterfejs": true,
+  "daneDemonstracyjne": true,
+  "interfejsRetuszowany": false,
+  "klikniecieSymulowane": false,
+  "kontrola": {
+    "technicznaZaliczona": true,
+    "uwagi": [],
+    "informacje": [],
+    "ocenaWizualna": "DO_OCENY_BARTOSZA"
+  }
+}

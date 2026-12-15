@@ -43,6 +43,19 @@ na płaskim tle wyglądają jak reklamy konkurencji i zostały odrzucone (19.11.
 Ciemnego ekranu nie stawiaj na sosnowej kolumnie układu dzielonego — zlewa się z tłem. Użyj układu z pasem
 (`trzy-telefony`, `panel`), gdzie urządzenia stoją na granicy kremu i sosny.
 
+## Baner strony firmowej
+
+Format `baner-linkedin` (okładka strony na LinkedInie) ma własny układ: etykieta, nagłówek w najwyżej dwóch liniach
+i jedna linia treści w środkowej kolumnie, po prawej telefon i okno panelu. Dozwolone układy: `panel+telefon`, `panel`, `telefon`.
+
+- Baner to nie reklama: nie ma przycisku ani ceny, bo okładki nie da się kliknąć. Mówi, czym jest produkt i dla kogo.
+- Lewa część zostaje bez napisów — leży tam kafelek logo strony. Okno panelu celowo wychodzi za prawą i dolną krawędź,
+  bo serwis może przyciąć okładkę; telefon jest widoczny w całości.
+- Oceniaj podgląd `qa/grafiki/*-na-stronie.jpg` (okładka w rozmiarze strony na komputerze i w telefonie, z nałożonym logo),
+  a nie sam plik w pełnej rozdzielczości: na stronie baner ma około 800 × 136 px, w telefonie około 390 × 66 px.
+- Jedna okładka służy wszystkim wersjom językowym strony. Wariant w innym języku to osobny temat z własnym polem `ujawnienie`.
+- Wymiary i źródło: `zasady/specyfikacje.md`.
+
 ## Karuzela
 
 - Jedna historia w stałej kolejności, zwykle 4 karty: od potrzeby do rezultatu.

@@ -1,0 +1,120 @@
+{
+  "nazwa": "Diecik — baner strony firmowej na LinkedInie",
+  "data": "2026-12-15",
+  "typ": "post",
+  "odbiorca": "specjalista",
+  "cel": "okładka strony firmowej linkedin.com/company/diecik; wgranie wymaga osobnej zgody Bartosza",
+  "motyw": "diecik",
+  "ujawnienie": "Dane przykładowe",
+  "linki": {
+    "strona": "https://www.linkedin.com/company/diecik"
+  },
+  "pochodzenie": {
+    "data": "2026-11-19 (aplikacja firmowa), 2026-11-09 (panel)",
+    "ekrany": "natywny zrzut iOS 1206×2622 aplikacji firmowej firmy demonstracyjnej oraz zrzut panelu web 1440×1000 z kartą fikcyjnej podopiecznej; oba są opublikowane na diecik.com (public/marketing: company-app-wellness-20261119, specialist-patient-card-20261109)",
+    "konto": "konta demonstracyjne; bez danych realnych osób",
+    "obrobka": "jednolite skalowanie i ramka, bez retuszu interfejsu; okno panelu wychodzi za prawą i dolną krawędź banera",
+    "produkt": "health-app-frontend 3c2261b (gałąź dev), stan z 15.12.2026"
+  },
+  "zrodla": {
+    "panelKarta": {
+      "plik": "zrodla/ekrany/panel-karta-podopiecznego.png",
+      "opis": "Panel specjalisty: karta fikcyjnej podopiecznej, zakładka Pomiary i postępy"
+    },
+    "appWellness": {
+      "plik": "zrodla/ekrany/aplikacja-firmy-wellness.webp",
+      "opis": "Aplikacja firmowa, styl Wellness: dieta od specjalisty z logo firmy"
+    }
+  },
+  "uwagi": [
+    "Baner to okładka strony firmowej, nie reklama: nie ma przycisku ani ceny. Ceny i opłaty sklepów są w opisie strony na LinkedInie.",
+    "LinkedIn pokazuje jedną okładkę dla obu wersji językowych strony. Wersja polska jest rekomendowana (odbiorcy w Polsce), angielska jest wariantem do wyboru; ekrany produktu są w obu po polsku.",
+    "Wymiary: 3024 × 512 px, czyli zalecane przez LinkedIn 1512 × 256 px w podwójnej gęstości. Kafelek logo strony zasłania lewy dolny róg, a aplikacja mobilna może przyciąć boki okładki, dlatego napisy stoją między 30% a 80% szerokości banera."
+  ],
+  "tematy": [
+    {
+      "id": "01-Polski",
+      "nazwa": "Baner po polsku (rekomendowany)",
+      "etykieta": "Dla dietetyków i trenerów",
+      "naglowek": [
+        "Prowadzenie podopiecznych",
+        "i własna aplikacja"
+      ],
+      "tresc": [
+        "Jadłospisy, plany treningowe, pomiary i czat."
+      ],
+      "uklad": "panel+telefon",
+      "panel": "panelKarta",
+      "ekran": "appWellness",
+      "formaty": [
+        "baner-linkedin"
+      ],
+      "dowody": [
+        {
+          "twierdzenie": "Specjalista prowadzi kartę podopiecznego z pomiarami i postępami w panelu web.",
+          "repo": "health-app-frontend",
+          "plik": "src/features/trainer/components/TrainerClientCareMeasurements.tsx"
+        },
+        {
+          "twierdzenie": "Specjalista układa w panelu jadłospisy.",
+          "repo": "health-app-frontend",
+          "plik": "src/features/trainer/TrainerDietContent.tsx"
+        },
+        {
+          "twierdzenie": "Plany treningowe: dni, ćwiczenia, serie, powtórzenia i obciążenie.",
+          "repo": "health-app-frontend",
+          "plik": "src/features/trainer/components/TrainerManualTrainingDayEditor.tsx"
+        },
+        {
+          "twierdzenie": "Specjalista rozmawia z podopiecznym na czacie.",
+          "repo": "health-app-frontend",
+          "plik": "src/pages/TrainerClientChat.tsx"
+        },
+        {
+          "twierdzenie": "Podopieczny widzi plan od specjalisty w aplikacji z logo i kolorami firmy.",
+          "repo": "health-app-company-mobile",
+          "plik": "src/lib/tenant-theme.ts",
+          "linie": "8–16"
+        },
+        {
+          "twierdzenie": "Oferta ze strony: prowadzenie klientów i własna aplikacja pod marką firmy w App Store i Google Play.",
+          "repo": "health-app-frontend",
+          "plik": "src/pages/PublicCompanyApp.tsx",
+          "linie": "158, 320"
+        }
+      ]
+    },
+    {
+      "id": "02-Angielski",
+      "nazwa": "Baner po angielsku (wariant)",
+      "etykieta": "For dietitians and personal trainers",
+      "naglowek": [
+        "Client coaching software",
+        "and your own branded app"
+      ],
+      "tresc": [
+        "Meal plans, training, measurements and chat."
+      ],
+      "uklad": "panel+telefon",
+      "panel": "panelKarta",
+      "ekran": "appWellness",
+      "formaty": [
+        "baner-linkedin"
+      ],
+      "dowody": [
+        {
+          "twierdzenie": "Te same funkcje co w wersji polskiej; panel i aplikacja mają angielską wersję językową.",
+          "repo": "health-app-frontend",
+          "plik": "src/i18n/messages.en.json"
+        },
+        {
+          "twierdzenie": "Podopieczny widzi plan od specjalisty w aplikacji z logo i kolorami firmy.",
+          "repo": "health-app-company-mobile",
+          "plik": "src/lib/tenant-theme.ts",
+          "linie": "8–16"
+        }
+      ],
+      "ujawnienie": "Sample data"
+    }
+  ]
+}

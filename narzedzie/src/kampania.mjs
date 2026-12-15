@@ -15,7 +15,10 @@ export const UKLADY = {
   zdjecie: ['zdjecie'],
   'zdjecie+telefon': ['zdjecie', 'ekran'],
 };
-export const FORMATY = { '1x1': [1440, 1440], '4x5': [1440, 1800], '9x16': [1440, 2560] };
+export const FORMATY = { '1x1': [1440, 1440], '4x5': [1440, 1800], '9x16': [1440, 2560], 'baner-linkedin': [3024, 512] };
+// Banery stron firmowych: własny układ zamiast plansz reklamowych i limit rozmiaru pliku serwisu.
+// LinkedIn: okładka strony 1512 × 256 px, JPG lub PNG do 3 MB (zasady/specyfikacje.md); renderujemy w 2×.
+export const BANERY = { 'baner-linkedin': { uklady: ['panel+telefon', 'panel', 'telefon'], maksMB: 3 } };
 const TYPY_SCEN = ['hook', 'material', 'ekran', 'detal', 'cta'];
 const NAGRANIA = /\.(mp4|mov|m4v|webm)$/i;
 const CTA_DOMYSLNE = { plansza: 'Pobierz Diecik', podpis: 'iOS i Android', przycisk: 'Zainstaluj teraz' };
@@ -93,7 +96,10 @@ export async function wczytajKampanie(katalog) {
     const gdzie = `tematy[${numer}]`;
     const temat = plansza(wpis, gdzie);
     temat.formaty = wpis.formaty ?? ['1x1', '4x5'];
-    for (const format of temat.formaty) if (!FORMATY[format]) blad(`${gdzie}.formaty`, `nieznany format „${format}”; dozwolone: ${Object.keys(FORMATY).join(', ')}`);
+    for (const format of temat.formaty) {
+      if (!FORMATY[format]) blad(`${gdzie}.formaty`, `nieznany format „${format}”; dozwolone: ${Object.keys(FORMATY).join(', ')}`);
+      else if (BANERY[format] && !BANERY[format].uklady.includes(temat.uklad)) blad(`${gdzie}.uklad`, `format „${format}” składa się z układów: ${BANERY[format].uklady.join(', ')}`);
+    }
     temat.dowody = wpis.dowody ?? [];
     temat.dowody.forEach((dowod, i) => { if (!tekst(dowod.twierdzenie)) blad(`${gdzie}.dowody[${i}].twierdzenie`, 'brak'); });
     if (wpis.film) {

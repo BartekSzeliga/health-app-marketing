@@ -1,0 +1,60 @@
+Diecik · pochodzenie materiałów · 15.12.2026
+Kampania: Diecik — baner strony firmowej na LinkedInie
+
+1. UJĘCIA
+data: 2026-11-19 (aplikacja firmowa), 2026-11-09 (panel)
+ekrany: natywny zrzut iOS 1206×2622 aplikacji firmowej firmy demonstracyjnej
+oraz zrzut panelu web 1440×1000 z kartą fikcyjnej podopiecznej; oba są
+opublikowane na diecik.com (public/marketing: company-app-wellness-20261119,
+specialist-patient-card-20261109)
+konto: konta demonstracyjne; bez danych realnych osób
+obrobka: jednolite skalowanie i ramka, bez retuszu interfejsu; okno panelu
+wychodzi za prawą i dolną krawędź banera
+produkt: health-app-frontend 3c2261b (gałąź dev), stan z 15.12.2026
+
+zrodla/ekrany/panel-karta-podopiecznego.png — Panel specjalisty: karta fikcyjnej podopiecznej, zakładka Pomiary i postępy
+zrodla/ekrany/aplikacja-firmy-wellness.webp — Aplikacja firmowa, styl Wellness: dieta od specjalisty z logo firmy
+
+2. DOWODY TWIERDZEŃ
+Baner po polsku (rekomendowany):
+- Specjalista prowadzi kartę podopiecznego z pomiarami i postępami w panelu
+web.
+  health-app-frontend/src/features/trainer/components/TrainerClientCareMeasurements.tsx
+- Specjalista układa w panelu jadłospisy.
+  health-app-frontend/src/features/trainer/TrainerDietContent.tsx
+- Plany treningowe: dni, ćwiczenia, serie, powtórzenia i obciążenie.
+  health-app-frontend/src/features/trainer/components/TrainerManualTrainingDayEditor.tsx
+- Specjalista rozmawia z podopiecznym na czacie.
+  health-app-frontend/src/pages/TrainerClientChat.tsx
+- Podopieczny widzi plan od specjalisty w aplikacji z logo i kolorami firmy.
+  health-app-company-mobile/src/lib/tenant-theme.ts:8–16
+- Oferta ze strony: prowadzenie klientów i własna aplikacja pod marką firmy w
+App Store i Google Play.
+  health-app-frontend/src/pages/PublicCompanyApp.tsx:158, 320
+Baner po angielsku (wariant):
+- Te same funkcje co w wersji polskiej; panel i aplikacja mają angielską
+wersję językową.
+  health-app-frontend/src/i18n/messages.en.json
+- Podopieczny widzi plan od specjalisty w aplikacji z logo i kolorami firmy.
+  health-app-company-mobile/src/lib/tenant-theme.ts:8–16
+
+Stan repo produktu w chwili budowania:
+health-app-frontend HEAD 3c2261b9706f119d5f910a24a9ea8700e17ee25f
+health-app-company-mobile HEAD d068e6cf27ed517431094d9e1b1e9c5d3c753cc2
+
+3. OBRÓBKA
+Ekrany aplikacji są tylko jednolicie skalowane, oprawione w ramkę i kadrowane.
+Narzędzie nie dopisuje do interfejsu etykiet, przycisków, liczb ani treści.
+Nagrania grają w tempie 1×; cięcia mogą pomijać oczekiwanie, nie dodają
+kliknięć.
+
+4. ZAKRES PRZEKAZU
+- Baner to okładka strony firmowej, nie reklama: nie ma przycisku ani ceny.
+Ceny i opłaty sklepów są w opisie strony na LinkedInie.
+- LinkedIn pokazuje jedną okładkę dla obu wersji językowych strony. Wersja
+polska jest rekomendowana (odbiorcy w Polsce), angielska jest wariantem do
+wyboru; ekrany produktu są w obu po polsku.
+- Wymiary: 3024 × 512 px, czyli zalecane przez LinkedIn 1512 × 256 px w
+podwójnej gęstości. Kafelek logo strony zasłania lewy dolny róg, a aplikacja
+mobilna może przyciąć boki okładki, dlatego napisy stoją między 30% a 80%
+szerokości banera.

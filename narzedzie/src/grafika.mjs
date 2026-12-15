@@ -1,7 +1,8 @@
 import fsp from 'node:fs/promises';
 import path from 'node:path';
 import { Plotno, createCanvas, wczytajObraz } from './plotno.mjs';
-import { FORMATY } from './kampania.mjs';
+import { BANERY, FORMATY } from './kampania.mjs';
+import { FONTY } from './motyw.mjs';
 import { sha256 } from './wspolne.mjs';
 
 const SZER = 1440;
@@ -20,7 +21,7 @@ const KARTA = {
   '4x5': { etykieta: 315, naglowek: 500, interlinia: 130, doTresci: 250, doDopisku: 150, cta: 1393, kropki: 1716, telefon: { x: 1063, y: 929, wysokosc: 1488 }, dolDetalu: 1690 },
 };
 // W układzie pasowym 4:5 ma więcej wysokości niż kwadrat, więc nagłówek może być większy.
-const DRABINKA = { dzielony: [114, 108, 102, 96, 90, 84], karta: [104, 98, 94, 88, 82], pasowy: { '4x5': [120, 112, 104, 96, 90, 84, 78, 72], '1x1': [104, 96, 90, 84, 78, 72] }, zdjecie: { '4x5': [132, 124, 116, 108, 100, 92], '1x1': [116, 108, 100, 92, 84], '9x16': [140, 132, 124, 116, 108, 100] }, pion: [140, 132, 124, 116, 108, 100] };
+const DRABINKA = { baner: [124, 118, 112, 104, 96, 88, 80, 72], dzielony: [114, 108, 102, 96, 90, 84], karta: [104, 98, 94, 88, 82], pasowy: { '4x5': [120, 112, 104, 96, 90, 84, 78, 72], '1x1': [104, 96, 90, 84, 78, 72] }, zdjecie: { '4x5': [132, 124, 116, 108, 100, 92], '1x1': [116, 108, 100, 92, 84], '9x16': [140, 132, 124, 116, 108, 100] }, pion: [140, 132, 124, 116, 108, 100] };
 
 async function zasoby(k, klucze) {
   const wynik = { logo: (await wczytajObraz(k.motyw.logo)).obraz };
@@ -401,14 +402,110 @@ function grafikaZdjeciowa(p, k, temat, obrazy, format) {
   }
 }
 
+// Baner strony firmowej (LinkedIn). Kafelek logo strony zasłania lewy dolny róg okładki: na komputerze
+// 3–19% szerokości od 52% wysokości w dół (pomiar strony Diecika, 15.12.2026). Aplikacja mobilna według
+// poradników przycina boki okładki do środkowych ok. 80% i wtedy logo sięga dalej w prawo, dlatego napisy
+// zaczynają się dopiero od 30% szerokości, a telefon stoi przed 80%.
+const LOGO_STRONY = { lewo: 0.03, prawo: 0.19, gora: 0.52 };
+const ramkaBanera = (szerokosc, wysokosc) => ({ lewo: Math.round(szerokosc * 0.3), prawo: Math.round(szerokosc * 0.8), gora: 36, dol: wysokosc - 36 });
+
+/**
+ * Baner strony firmowej: etykieta, nagłówek i jedna linia treści w środkowej kolumnie, urządzenia po prawej.
+ * Serwis może przyciąć okładkę z każdej strony, więc telefon stoi bliżej środka, a okno panelu celowo wychodzi
+ * za prawą i dolną krawędź. Przycisku nie ma, bo okładki nie da się kliknąć.
+ */
+function grafikaBanerowa(p, k, temat, obrazy, format) {
+  const [W, H] = FORMATY[format];
+  const { ctx, kolory: K } = p;
+  // Ekran telefonu jest tu pomniejszany ponad sześciokrotnie; bez wysokiej jakości skalowania litery się strzępią.
+  ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
+  ctx.fillStyle = K.pine; ctx.fillRect(0, 0, W, H);
+  const gradient = ctx.createRadialGradient(W * 0.8, H * 0.4, 20, W * 0.8, H * 0.5, W * 0.4);
+  gradient.addColorStop(0, K.poswiata); gradient.addColorStop(1, K.poswiataKoniec);
+  ctx.fillStyle = gradient; ctx.fillRect(0, 0, W, H);
+  ctx.save(); ctx.strokeStyle = K.okregi; ctx.lineWidth = 3;
+  for (const odsuniecie of [0, 64]) { ctx.beginPath(); ctx.ellipse(W * 0.8, H * 0.7, 820 + odsuniecie, 470 + odsuniecie, -0.06, 0, Math.PI * 2); ctx.stroke(); }
+  ctx.restore();
+
+  const wysokoscTelefonu = H - 84;
+  const szerokoscTelefonu = temat.ekran ? wysokoscTelefonu * obrazy[temat.ekran].width / obrazy[temat.ekran].height : 0;
+  const [szerokoscPanelu, odstep] = [940, 40];
+  const panelX = W - (temat.ekran ? 660 : 860);
+  const lewoUrzadzen = Math.round(!temat.ekran ? panelX : temat.panel ? panelX - odstep - szerokoscTelefonu : W * 0.745 - szerokoscTelefonu / 2);
+
+  if (temat.naglowek.length > 2 || temat.tresc.length > 1) p.problem('baner mieści najwyżej dwie linie nagłówka i jedną linię treści');
+  const lewo = ramkaBanera(W, H).lewo + 28;
+  const max = lewoUrzadzen - 90 - lewo;
+  const rozmiar = rozmiarNaglowka(p, temat.naglowek, DRABINKA.baner, max, temat.rozmiarNaglowka);
+  const interlinia = Math.round(rozmiar * 1.1);
+  // Blok napisów jest wyśrodkowany w pionie: wysokość liczymy od wierzchołków wersalików etykiety do linii bazowej ostatniego napisu.
+  const [doNaglowka, doTresci] = [Math.round(rozmiar * 0.98), 76];
+  const wysokoscBloku = (temat.etykieta ? 27 + doNaglowka : Math.round(rozmiar * 0.68)) + (temat.naglowek.length - 1) * interlinia + (temat.tresc.length ? doTresci : 0);
+  let y = Math.round((H - wysokoscBloku) / 2) + (temat.etykieta ? 27 : Math.round(rozmiar * 0.68));
+  if (temat.etykieta) { p.tekst(temat.etykieta.toLocaleUpperCase('pl-PL'), lewo + 5, y, 38, { kolor: K.lime, waga: 700, max }); y += doNaglowka; }
+  p.linie(temat.naglowek, lewo, y, rozmiar, interlinia, { szeryf: true, kolor: K.cream, max });
+  y += (temat.naglowek.length - 1) * interlinia;
+  if (temat.tresc.length) p.tekst(temat.tresc[0], lewo + 5, y + doTresci, 46, { kolor: K.mint, max });
+
+  if (temat.panel) p.sprawdzZasloniecie(p.panel(obrazy[temat.panel], { x: panelX, y: 56, szerokosc: szerokoscPanelu }), 'Okno panelu');
+  if (temat.ekran) {
+    // Ramka telefonu ma stałe wymiary dobrane do wysokości wzorcowej, więc cały telefon rysujemy w skali.
+    const wzorcowa = DZIELONY['1x1'].telefon.wysokosc;
+    ctx.save(); ctx.translate(lewoUrzadzen + szerokoscTelefonu / 2, H / 2); ctx.scale(wysokoscTelefonu / wzorcowa, wysokoscTelefonu / wzorcowa);
+    p.telefon(obrazy[temat.ekran], { x: 0, y: 0, wysokosc: wzorcowa });
+    ctx.restore();
+    p.sprawdzZasloniecie({ x: lewoUrzadzen - 6, y: (H - wysokoscTelefonu) / 2 - 6, szerokosc: szerokoscTelefonu + 12, wysokosc: wysokoscTelefonu + 12 }, 'Telefon');
+  }
+  // Informacja o danych przykładowych: drobnym pismem u dołu kolumny napisów, tuż przy urządzeniach.
+  if (k.ujawnienie) p.tekst(k.ujawnienie, lewo + max + 44, H - 54, 22, { kolor: K.mint, wyrownanie: 'right', alfa: 0.62 });
+}
+
+/**
+ * Podgląd banera w układzie strony firmowej, z kafelkiem logo w miejscu, w którym serwis go nakłada:
+ * komputer (pomiar), telefon z całą okładką i telefon z przyciętymi bokami. Oba widoki telefonu są przybliżeniem.
+ */
+async function podgladNaStronie(baner, motyw) {
+  const logo = (await wczytajObraz(motyw.logoStrony ?? motyw.logo)).obraz;
+  const widoki = [
+    { podpis: 'komputer', szerokosc: 802, kafelek: 128, lewo: 24, wycinek: 1 },
+    { podpis: 'telefon, cała okładka (przybliżenie)', szerokosc: 390, kafelek: 76, lewo: 16, wycinek: 1 },
+    { podpis: 'telefon, boki przycięte do środkowych 80% (przybliżenie)', szerokosc: 390, kafelek: 76, lewo: 16, wycinek: 0.8 },
+  ];
+  const plansza = createCanvas(880, 690);
+  const ctx = plansza.getContext('2d');
+  ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
+  ctx.fillStyle = '#F4F2EE'; ctx.fillRect(0, 0, plansza.width, plansza.height);
+  let y = 46;
+  for (const widok of widoki) {
+    const zrodlo = baner.width * widok.wycinek;
+    const wysokosc = Math.round(widok.szerokosc * baner.height / zrodlo);
+    const gora = Math.round(y + wysokosc * LOGO_STRONY.gora);
+    ctx.fillStyle = '#5E5E5E'; ctx.font = `500 15px "${FONTY.bezszeryf}"`; ctx.fillText(`${widok.podpis} · ${widok.szerokosc} × ${wysokosc} px`, 39, y - 14);
+    ctx.fillStyle = '#FFFFFF'; ctx.beginPath(); ctx.roundRect(39, y, widok.szerokosc, gora - y + widok.kafelek + 26, 8); ctx.fill();
+    ctx.save(); ctx.beginPath(); ctx.roundRect(39, y, widok.szerokosc, wysokosc, [8, 8, 0, 0]); ctx.clip();
+    ctx.drawImage(baner, (baner.width - zrodlo) / 2, 0, zrodlo, baner.height, 39, y, widok.szerokosc, wysokosc);
+    ctx.restore();
+    ctx.fillStyle = '#FFFFFF'; ctx.fillRect(39 + widok.lewo - 4, gora - 4, widok.kafelek + 8, widok.kafelek + 8);
+    ctx.drawImage(logo, 39 + widok.lewo, gora, widok.kafelek, widok.kafelek);
+    y = gora + widok.kafelek + 26 + 64;
+  }
+  return plansza;
+}
+
 const STREFA_PIONU = { lewo: 86, prawo: 1354, gora: 358, dol: 1664 }; // Meta: 14% góry, 35% dołu, 6% boków
 
 /** Renderuje jedną grafikę tematu w podanym formacie. */
 export async function renderujGrafike(k, temat, format) {
-  const [, wysokosc] = FORMATY[format];
+  const [szerokosc, wysokosc] = FORMATY[format];
   const plik = `Grafika-${temat.id}-${format}.jpg`;
-  const p = new Plotno(SZER, wysokosc, { kolory: k.motyw.kolory, nazwa: plik, ramka: format === '9x16' ? STREFA_PIONU : ramkaGrafiki(wysokosc) });
+  const baner = Boolean(BANERY[format]);
+  const p = new Plotno(szerokosc, wysokosc, { kolory: k.motyw.kolory, nazwa: plik, ramka: baner ? ramkaBanera(szerokosc, wysokosc) : format === '9x16' ? STREFA_PIONU : ramkaGrafiki(wysokosc) });
   const obrazy = await zasoby(k, kluczeZrodel(k, temat));
+  if (baner) {
+    // Baner w innym języku niż reszta kampanii podaje własną informację o danych przykładowych.
+    grafikaBanerowa(p, temat.ujawnienie === undefined ? k : { ...k, ujawnienie: temat.ujawnienie }, temat, obrazy, format);
+    return { plotno: p, plik, rodzaj: 'grafika', temat: temat.id, format, naStronie: () => podgladNaStronie(p.canvas, k.motyw) };
+  }
   if (temat.uklad === 'zdjecie' || temat.uklad === 'zdjecie+telefon') grafikaZdjeciowa(p, k, temat, obrazy, format);
   else if (format === '9x16') grafikaPionowa(p, k, temat, obrazy);
   else if (['panel', 'panel+telefon', 'trzy-telefony'].includes(temat.uklad)) grafikaPasowa(p, k, temat, obrazy, format);
@@ -436,7 +533,7 @@ export async function renderujWszystkie(k, { tylkoPierwszyFormat = false } = {})
   return wyniki;
 }
 
-/** Zapis JPEG 95 + miniatura 360 px do oceny w rozmiarze telefonu. */
+/** Zapis JPEG 95 + miniatura 360 px do oceny w rozmiarze telefonu (baner: także podgląd w układzie strony). */
 export async function zapiszGrafike(wynik, katalogWyjscia, katalogQa) {
   const { canvas } = wynik.plotno;
   await fsp.mkdir(katalogWyjscia, { recursive: true });
@@ -444,9 +541,11 @@ export async function zapiszGrafike(wynik, katalogWyjscia, katalogQa) {
   const bufor = await canvas.encode('jpeg', 95);
   const plik = path.join(katalogWyjscia, wynik.plik);
   await fsp.writeFile(plik, bufor);
-  const miniatura = createCanvas(360, Math.round(canvas.height / 4));
+  const miniatura = createCanvas(360, Math.round(360 * canvas.height / canvas.width));
   miniatura.getContext('2d').drawImage(canvas, 0, 0, miniatura.width, miniatura.height);
   await fsp.writeFile(path.join(katalogQa, wynik.plik.replace('.jpg', '-360.jpg')), await miniatura.encode('jpeg', 94));
+  // Baner oceniamy tam, gdzie będzie widoczny: w rozmiarze okładki strony, z nałożonym logo.
+  if (wynik.naStronie) await fsp.writeFile(path.join(katalogQa, wynik.plik.replace('.jpg', '-na-stronie.jpg')), await (await wynik.naStronie()).encode('jpeg', 94));
   return { plik, nazwa: wynik.plik, rodzaj: wynik.rodzaj, temat: wynik.temat, format: wynik.format, szerokosc: canvas.width, wysokosc: canvas.height, bajty: bufor.length, sha256: sha256(bufor), miniatura };
 }
 

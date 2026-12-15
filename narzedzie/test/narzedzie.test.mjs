@@ -8,9 +8,9 @@ import os from 'node:os';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { NARZEDZIE, REPO, sha256 } from '../src/wspolne.mjs';
-import { wczytajKampanie } from '../src/kampania.mjs';
-import { sprawdzKampanie } from '../src/kontrola.mjs';
-import { renderujWszystkie } from '../src/grafika.mjs';
+import { BANERY, FORMATY, wczytajKampanie } from '../src/kampania.mjs';
+import { sprawdzGrafike, sprawdzKampanie } from '../src/kontrola.mjs';
+import { renderujWszystkie, zapiszGrafike } from '../src/grafika.mjs';
 import { planszaOpcji, przygotujFilm, stempleScen, storyboard } from '../src/film.mjs';
 import { PRESETY, zloz } from '../src/muzyka.mjs';
 import { zapiszZip } from '../src/paczka.mjs';
@@ -117,6 +117,43 @@ test('plansza ze zdjęciem, telefonem i blokiem ceny składa się w trzech forma
   for (const wynik of wyniki) assert.deepEqual(wynik.plotno.problemy, [], wynik.plik);
   const bezKwoty = await kampaniaTestowa((d) => { delete d.karuzela; d.tematy[0].cena = { przed: 'od' }; });
   await assert.rejects(wczytajKampanie(bezKwoty), /cena\.kwota: brak kwoty/);
+});
+
+test('baner strony firmowej trzyma napisy poza strefą logo i mieści się w limicie serwisu', async () => {
+  const baner = (zmien = () => {}) => kampaniaTestowa((d) => {
+    delete d.karuzela;
+    d.zrodla.panel = { plik: 'zrodla/ekrany/panel.png' };
+    Object.assign(d.tematy[0], { uklad: 'panel+telefon', panel: 'panel', ekran: 'dietaDzien', etykieta: 'Dla dietetyków i trenerów', naglowek: ['Prowadzenie podopiecznych', 'i własna aplikacja'], tresc: ['Jadłospisy, plany treningowe, pomiary i czat.'], formaty: ['baner-linkedin'] });
+    delete d.tematy[0].detal;
+    delete d.tematy[0].teksty;
+    zmien(d);
+  });
+  const zPanelem = async (katalog) => { await fsp.copyFile(path.join(przyklad('przyklad-specjalista'), 'zrodla/ekrany/panel-jadlospis.png'), path.join(katalog, 'zrodla/ekrany/panel.png')); return katalog; };
+  const katalog = await zPanelem(await baner());
+  const k = await wczytajKampanie(katalog);
+  const kontrolaBanera = await sprawdzKampanie(k);
+  assert.deepEqual(kontrolaBanera.bledy, []);
+  assert.ok(!kontrolaBanera.uwagi.some((u) => u.includes('brak tekstów do wklejenia')), 'baner nie ma pól do wklejenia, więc ich brak nie jest uwagą');
+  const [wynik] = await renderujWszystkie(k);
+  const [szerokosc, wysokosc] = FORMATY['baner-linkedin'];
+  assert.deepEqual([wynik.plotno.canvas.width, wynik.plotno.canvas.height], [3024, 512]);
+  assert.deepEqual(wynik.plotno.problemy, []);
+  // Każdy napis stoi w środkowej części okładki: za kafelkiem logo i przed krawędzią, którą telefon może przyciąć.
+  assert.ok(wynik.plotno.napisy.length >= 4);
+  for (const napis of wynik.plotno.napisy) assert.ok(napis.lewo >= szerokosc * 0.3 && napis.prawo <= szerokosc * 0.8 && napis.gora >= 36 && napis.dol <= wysokosc - 36, `napis „${napis.tekst}” poza strefą: ${JSON.stringify(napis)}`);
+  const zapis = await zapiszGrafike(wynik, path.join(katalog, 'DO_WGRANIA'), path.join(katalog, 'qa'));
+  assert.deepEqual([zapis.miniatura.width, zapis.miniatura.height], [360, 61]);
+  assert.ok((await fsp.stat(path.join(katalog, 'qa', 'Grafika-01-Plan-na-jutro-baner-linkedin-na-stronie.jpg'))).size > 20000);
+  const plik = await sprawdzGrafike(k, zapis, FORMATY[zapis.format]);
+  assert.ok(plik.zaliczone && plik.bajty < BANERY['baner-linkedin'].maksMB * 1024 * 1024, JSON.stringify(plik.kontrole));
+  // Plik cięższy niż limit serwisu nie przechodzi kontroli, choć zmieściłby się w limicie Meta.
+  const ciezki = path.join(katalog, 'DO_WGRANIA', 'ciezki.jpg');
+  await fsp.writeFile(ciezki, Buffer.concat([await fsp.readFile(zapis.plik), Buffer.alloc(3 * 1024 * 1024)]));
+  assert.equal((await sprawdzGrafike(k, { ...zapis, plik: ciezki }, FORMATY[zapis.format])).kontrole.rozmiar, false);
+  // Za dużo tekstu i układ, którego baner nie składa, są błędami z nazwą.
+  const zaDlugi = await sprawdzKampanie(await wczytajKampanie(await zPanelem(await baner((d) => { d.tematy[0].tresc = ['Pierwsza linia.', 'Druga linia.']; }))));
+  assert.ok(zaDlugi.bledy.some((b) => b.includes('najwyżej dwie linie nagłówka i jedną linię treści')));
+  await assert.rejects(wczytajKampanie(await zPanelem(await baner((d) => { Object.assign(d.tematy[0], { uklad: 'dwa-telefony', ekran2: 'generatorPodglad' }); }))), /format „baner-linkedin” składa się z układów/);
 });
 
 test('film z nagraniem na tło i planszą z ceną mieści napisy w pionie i w kadrze 4:5', async () => {
