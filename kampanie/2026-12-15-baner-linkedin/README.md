@@ -1,6 +1,6 @@
 # Diecik — baner strony firmowej na LinkedInie
 
-15.12.2026. Status: **do akceptacji Bartosza. Bez wgrania i publikacji**. Niczego nie wgrano ani nie opublikowano.
+15.12.2026. Status: **zaakceptowane przez Bartosza**. Niczego nie wgrano ani nie opublikowano.
 
 W `DO_WGRANIA` jest 2 plików:
 

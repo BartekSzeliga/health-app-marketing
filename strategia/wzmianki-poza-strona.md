@@ -517,10 +517,14 @@ Jak ustalić cenę prowadzenia online?
 
 ## Po założeniu profili
 
-Adresy profili (LinkedIn, G2, Capterra i inne) warto dopisać do danych strukturalnych strony (pole `sameAs`
-organizacji), żeby wyszukiwarki łączyły je z `diecik.com`. Dziś to pole jest puste. Pierwszy gotowy adres:
-`https://www.linkedin.com/company/diecik`; do tego karty w App Store i Google Play z karty danych. To zmiana w kodzie strony
-i wymaga osobnej zgody Bartosza.
+Adresy profili (LinkedIn, G2, Capterra i inne) dopisujemy do danych strukturalnych strony (pole `sameAs`
+organizacji), żeby wyszukiwarki łączyły je z `diecik.com`.
+
+- 15.12.2026, za zgodą Bartosza: w kodzie jest pierwszy adres, `https://www.linkedin.com/company/diecik`
+  (`health-app-frontend/src/seo/public-page-metadata.ts`, lista `BRAND_PROFILES`). Czeka na commit i wdrożenie.
+- Kolejny profil to jedna linia w tej samej liście. Każde dopisanie to zmiana w kodzie strony i wymaga zgody Bartosza.
+- Karty w App Store i Google Play opisują aplikację, a nie firmę; jeśli mają trafić do danych strukturalnych, to przy
+  aplikacji, nie w `sameAs` organizacji. Do osobnej decyzji.
 
 ## Rozważone i odrzucone
 

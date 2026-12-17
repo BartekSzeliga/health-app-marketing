@@ -27,6 +27,7 @@ __pycache__/
 # dokładałyby do historii po 100–200 MB. Linie poniżej dopisuje ./reklama akceptuj.
 /kampanie/*/DO_WGRANIA/
 # zaakceptowane paczki kampanii:
+!/kampanie/2026-12-15-baner-linkedin/DO_WGRANIA/
 
 # --- przykłady narzędzia: w Git tylko definicja i źródła, wynik się odtwarza ---
 /narzedzie/przyklady/*/*

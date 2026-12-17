@@ -57,4 +57,6 @@ Zgoda nie obejmuje wgrania banera na LinkedIna.
 - Na komputerze („View as member”) okładka ma 804 × 134 px, widać cały baner, logo nie zasłania napisów; LinkedIn
   podaje tam własną kopię 1128 × 191 px. Wylogowany gość dostaje nową okładkę pod `www` i `pl.linkedin.com`.
 - Niesprawdzone: aplikacja mobilna LinkedIn. Jeśli telefon przycina inaczej, niż założyłem, układ trzeba poprawić w nowej kampanii.
-- Status paczki w narzędziu zostaje „do akceptacji”, dopóki Bartosz nie powie, że ją akceptuje.
+- 15.12.2026 wieczorem Bartosz odpowiedział „tak” na pytanie o oznaczenie paczki jako zaakceptowanej; akceptacja zapisana
+  przez `./reklama akceptuj`, paczka jest zamrożona. Opis paczki (`README.md`) powstaje z szablonu narzędzia i nie odnotowuje
+  wgrania — fakt wgrania jest zapisany tutaj i w `strategia/wzmianki-poza-strona.md`.

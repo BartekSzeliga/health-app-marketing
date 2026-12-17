@@ -6,7 +6,7 @@
   "odbiorca": "specjalista",
   "cel": "okładka strony firmowej linkedin.com/company/diecik; wgranie wymaga osobnej zgody Bartosza",
   "motyw": "diecik",
-  "status": "DO_AKCEPTACJI",
+  "status": "ZAAKCEPTOWANE",
   "utworzono": "2026-12-15T11:06:51.003Z",
   "wgraneDoMeta": false,
   "opublikowane": false,
@@ -63,5 +63,9 @@
     "uwagi": [],
     "informacje": [],
     "ocenaWizualna": "DO_OCENY_BARTOSZA"
+  },
+  "akceptacja": {
+    "data": "2026-12-15T18:26:49.980Z",
+    "cytat": "tak (15.12.2026, odpowiedź na pytanie: „Czy mam oznaczyć paczkę banera jako zaakceptowaną w narzędziu, czyli ją zamrozić?”; wcześniej tego dnia „tak” na wgranie polskiej wersji jako okładki strony Diecika na LinkedInie)"
   }
 }
