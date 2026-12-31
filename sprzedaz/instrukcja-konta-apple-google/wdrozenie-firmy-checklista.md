@@ -87,8 +87,9 @@ Firma demo „Forma Studio” na koncie kontakt@diecik.com, karta „Anna Demo�
 | Krok | Kto | Czas |
 |---|---|---|
 | Google „Dane logowania”: Tak → Dodaj szczegóły: nazwa „Reviewer account”, login `forma-demo@diecik.invalid`, hasło (Bartosz), instrukcja EN (bez 2FA, konto demo z dietą/treningiem/ankietą/czatem, brak rejestracji i zakupów), zaznaczyć „pełny dostęp” | agent + Bartosz (hasło) | ~4 min |
-| Apple App Review Information: Sign-in required, User name jw., Password (Bartosz), Contact Information (Bartosz), Notes EN jak wyżej + „Account deletion: More > Delete account” | agent + Bartosz | ~4 min |
+| Apple App Review Information. Podczas budowania przygotuj Contact Information klienta, Sign-in required (login i hasło do konta recenzenta w tej firmie) oraz Notes po angielsku według sekcji 6b. Podaj ścieżkę usunięcia konta. Sprawdź aktywny plan i wiadomość od specjalisty w czacie. | agent + Bartosz (hasło) | ~4 min |
 | Test buildu iOS przed review: TestFlight → Internal Testing „Team (Expo)” (EAS dodaje konto Bartosza). Status testera „Invited” = zaproszenie nieprzyjęte; aplikacja nie pojawi się w TestFlight, dopóki nie klikniesz linku z maila **na iPhonie z tym samym Apple ID**. Brak maila → zaznacz testera → Reinvite | Bartosz | ~3 min |
+| **iOS przed pierwszym Add for Review.** Nagraj na fizycznym iPhonie kompilację klienta z TestFlight (sekcja 6c). W wersji iOS uzupełnij App Review Information → Attachment i Notes. Po Save odśwież i sprawdź nazwę pliku, treść oraz numer kompilacji. | Bartosz + agent | w trakcie testu iOS |
 | Google „Docelowi odbiorcy i treści”: **18 lub więcej** → Dalej → Zapisz (od razu do podsumowania) | agent | 1 min |
 | Google „Bezpieczeństwo danych”: otworzyć wersję roboczą → Dalej ×4 → Zapisz (odpowiedzi z kroku 3 zostają) | agent | 2 min |
 | Apple App Compliance → **Declare Regulated Medical Device: No** (nowa deklaracja 2026 dla UE/UK/US; aplikacja dietetyczna to nie wyrób medyczny). Wpisy „China mainland” (Security Assessment, AIGC) pomijamy — sprzedaż tylko w Polsce | agent | 1 min |
@@ -124,12 +125,12 @@ Google Play: **wysyłaj do sprawdzenia od razu ostatni build**. Podmiana buildu 
 
 Google Play: pierwsze wydanie i tak przechodzi ręczne „Wyślij zmiany do sprawdzenia” w Przeglądzie publikowanych zmian; AAB z `eas submit` trafia jako szkic (`releaseStatus: draft`).
 
-Kolejność, która działa: 1) DAC7 i umowy na koncie, 2) dane recenzenta + kontakt, 3) build wybrany, 4) ręczne wydanie, 5) Add for Review → Submit for Review („1 Item Submitted”, do 48 h).
+Przed pierwszą wysyłką sprawdź umowy i deklaracje na koncie, kontakt, dostęp recenzenta, wybraną kompilację, film i Notes oraz uzgodniony tryb wydania. Po zgodzie na wysyłkę wybierz Add for Review → Submit for Review. Potwierdź status Waiting for Review.
 
 Apple odrzuciło Forma Studio 20.11 jako **2.1 „Information Needed”**, bo krótka notatka nie wystarczyła. Aplikacja firmowa wygląda dla Apple jak aplikacja tylko dla jednej firmy, a Apple przypomina wtedy o Guideline 3.2 (dystrybucja prywatna).
 
 Przy każdej firmie, już przy pierwszej wysyłce:
-- **Notes:** wpisz pełną notatkę EN. Wzór: `app-review-notatka-wzor-forma-studio.txt` obok tej checklisty (wysłany 22.11.2026). Sekcję PURPOSE AND AUDIENCE pisz o prawdziwej firmie klienta; w demie opisuje ona fikcyjne studio, więc nie kopiuj jej bez zmian. Limit pola to 4000 znaków (nowa linia liczy się jako 1). Musi zawierać:
+- **Notes.** Przygotuj krótki opis po angielsku dla rzeczywistej firmy. Plik `app-review-notatka-wzor-forma-studio.txt` pokazuje układ odpowiedzi dla fikcyjnego studia. Dopasuj poniższe przykłady do funkcji, krajów, usług, praw do treści i zakupów danej firmy. Zostaw miejsce na opis nagrania. [Apple podaje limit 4000 bajtów](https://developer.apple.com/help/app-store-connect/reference/app-information/platform-version-information/).
   - cel i odbiorców: publiczna aplikacja dla klientów studia, nie narzędzie wewnętrzne;
   - zakładki po polsku z tłumaczeniem;
   - usługi zewnętrzne: nasz backend, Keycloak, Google jako opcja logowania, Expo Update; bez płatności i AI;
@@ -140,11 +141,7 @@ Przy każdej firmie, już przy pierwszej wysyłce:
     - przepisy i szablony diet pisze zespół Diecik; zdjęcia przepisów oraz miniatury i animacje ćwiczeń zrobił Diecik, w dużej części generatorami obrazu i wideo AI;
     - produkty i wartości odżywcze pochodzą z bazy Diecik (Open Food Facts i dane z etykiet);
     - waga, pomiary i wiadomości pochodzą od użytkownika; HealthKit nie jest używany; nie ma treści innych wydawców ani AI działającego w aplikacji.
-- **Attachment:** dołącz nagranie ekranu. Ma zaczynać się od uruchomienia aplikacji i pokazywać:
-  - logowanie;
-  - połączenie z firmą;
-  - funkcje;
-  - usunięcie konta (Więcej → Usuń konto).
+- **Attachment.** Dołącz film według sekcji 6c już przy pierwszym zgłoszeniu. W Notes podaj nazwę pliku, numer kompilacji, model iPhone’a, wersję iOS i czasy ważnych kroków. Jeśli klient zgodził się na dodatkowy link, sprawdź go bez logowania w oknie prywatnym. [Apple umożliwia załączenie demonstracji do wersji](https://developer.apple.com/documentation/appstoreconnectapi/app-store-review-attachments). Może to ograniczyć pytania z punktu 2.1, ale nie gwarantuje akceptacji.
 
 Google odrzuciło Forma Studio 20.11 (build 3) z powodu **nieprawidłowego formularza Bezpieczeństwo danych**: nie zadeklarowano „Identyfikatory urządzenia i inne”. Przyczyna: `expo-updates` przy sprawdzaniu aktualizacji OTA wysyła do serwerów Expo stały identyfikator instalacji (nagłówek `EAS-Client-ID`).
 U każdej firmy w formularzu Bezpieczeństwo danych, sekcja Identyfikatory urządzenia i inne, zaznacz:
@@ -155,23 +152,22 @@ U każdej firmy w formularzu Bezpieczeństwo danych, sekcja Identyfikatory urzą
 Apple, w sekcji App Privacy to samo: Identifiers → Device ID, cele App Functionality i Analytics, powiązane z tożsamością (RODO), bez śledzenia. Diecik ma to zadeklarowane (opcjonalne, Analityka, przez Meta). Przy każdym nowym SDK sprawdź, czy wysyła identyfikatory, i porównaj z formularzem Diecika.
 
 ## 6c. Nagranie dla App Review (wzór: Forma Studio, 20.11.2026)
-Apple chce nagrania z „fizycznego urządzenia z najnowszym iOS”. Research z 20.11.2026: nie ma przykładów, w których Apple przyjęło nagranie z symulatora, gdy prosiło o urządzenie. Przyjmuje za to nagranie ekranu z Centrum sterowania iPhone'a. Że Diecik kiedyś przeszedł z symulatorem, nie jest dowodem na przyszłość.
-**Kolejność wyboru:** 1) nowszy iPhone z najnowszym iOS (np. pożyczony; instalacja przez TestFlight, nagranie z Centrum sterowania); 2) starszy iPhone z najnowszym iOS, jaki obsługuje, i ta informacja w notatce (aplikacja wymaga iOS ≥ 16.4, więc iPhone 8 z iOS 16.7 wystarczy); 3) symulator tylko w ostateczności.
-**Nagranie na iPhonie (wariant 1–2; wzór iPhone 17e, iOS 27, 22.11.2026):**
+W sprawach Forma Studio i Diecik Timer Apple poprosiło o film z fizycznego urządzenia z najnowszym systemem. Nagraj go podczas testu przed pierwszą wysyłką. Użyj wyłącznie danych demonstracyjnych. Przed przekazaniem filmu sprawdź, czy nie widać haseł, kodów, prywatnej poczty ani danych podopiecznych.
+
+**Nagranie na iPhonie**
 1. Uaktualnij iOS do najnowszej wersji (Ustawienia → Ogólne → Uaktualnienia). Wersję i model wpisz potem w notatce dla Apple.
-2. Zainstaluj aplikację z TestFlight. To ten sam build, który jest w review; jeśli go nie ma, dodaj konto do testerów wewnętrznych.
+2. Zainstaluj z TestFlight kompilację zgłaszaną z konta klienta. Sprawdź nazwę firmy, wersję i numer kompilacji. Podmiana marki przez `BRAND` w aplikacji demo pozostawia ikonę i logowanie dema.
 3. Dodaj przycisk nagrywania do Centrum sterowania: przeciągnij w dół od prawego górnego rogu → „+” w lewym górnym rogu (albo przytrzymaj puste miejsce) → „Dodaj element sterujący” → Nagrywanie ekranu.
 4. Przytrzymaj przycisk nagrywania i wyłącz mikrofon. Włącz Nie przeszkadzać. Format zrzutów ustaw na SDR, jeśli telefon ma tę opcję (Ustawienia → Ogólne → Zrzut ekranu).
 5. Na ekranie głównym: Centrum sterowania → nagrywanie → 3 s odliczania → zamknij Centrum → tap w ikonę aplikacji → scenariusz poniżej.
 6. Zatrzymaj nagranie czerwonym wskaźnikiem w lewym górnym rogu → Zatrzymaj (albo przyciskiem w Centrum sterowania). Film trafia do Zdjęć.
-7. Prześlij film AirDropem na Maca. iPhone nagrywa w HEVC, więc przed wgraniem sprawdź, czy film się odtwarza; w razie potrzeby przekonwertuj go do H.264 (bez przyspieszania i cięcia w środku).
-
-8. Pole Attachment w App Review Information przyjmuje **jeden plik**. Kilka nagrań łączy agent w jeden film bez ponownego kodowania (AVFoundation: `AVMutableComposition` + eksport `Passthrough`, HEVC zostaje), a w notatce podaje znaczniki czasu części. Plik ok. 270 MB wybiera w polu Bartosz, bo przeglądarka agenta wgrywa najwyżej 10 MB. Potem Save, nie „Update Review”.
+7. Prześlij film AirDropem na Maca. Przed wgraniem sprawdź, czy film się odtwarza. W razie potrzeby przekonwertuj go do MP4 z H.264 bez przyspieszania nagrania.
+8. W App Store Connect → Apps → aplikacja klienta → wersja iOS → App Review Information → Attachment wybierz MP4. Jeśli film składa się z dwóch części, połącz je w jeden plik i podaj w Notes czasy oraz użyte konta testowe. Użyj systemowego okna wyboru pliku. Zapisz i po odświeżeniu potwierdź załącznik przed pierwszym Add for Review.
 
 **Ponowna wysyłka po 2.1 (Forma Studio, 22.11.2026):**
 - Kolejność: notatka + Save na stronie wersji → Attachment + Save → klasyfikacja wiekowa → „Update Review” → strona zgłoszenia → „Resubmit to App Review” → status „Waiting for Review”.
 - **Klasyfikacja wiekowa:** Apple dokłada nowe pytania (XI 2026: „Shared Location” w kroku 1 i „Dating and Relationships” w kroku 2). Baner na stronie wersji mówi, że nowe aplikacje muszą odpowiedzieć od razu. Bez odpowiedzi „Next” w kwestionariuszu jest nieaktywne. Dla aplikacji firmowej obie odpowiedzi to „No” (aplikacja nie używa lokalizacji), a ocena zostaje 9+. Zapis jest dwuetapowy: „Save” w kwestionariuszu, potem „Save” na stronie App Information. Sprawdź po przeładowaniu, bo ASC potrafi pokazać „Sorry, something went wrong”, mimo że zapisało.
-- Przed wysyłką sprawdź w TestFlight, że build w review to ten z nagrania (liczba instalacji i sesji).
+- Porównaj numer kompilacji w TestFlight i na stronie wersji. Po zmianie kompilacji sprawdź zgodność filmu. Odpowiedz w wątku Apple i uzupełnij Notes zgodnie z otrzymaną prośbą.
 - Banery o Chinach (Security Assessment, AIGC) nie dotyczą aplikacji dostępnej tylko w Polsce.
 
 **Pułapki rejestracji na nagraniu (próba 22.11.2026):**
@@ -187,7 +183,7 @@ Apple chce nagrania z „fizycznego urządzenia z najnowszym iOS”. Research z 
 - Każde nagranie zaczynaj na ekranie głównym telefonu i uruchamiaj aplikację z ikony, nie od ekranu startowego aplikacji.
 - Czat konta demo musi mieć co najmniej jedną wiadomość od specjalisty. Bez niej nie da się pokazać „Zgłoś wiadomość”, a formularz zgłoszenia mówi na czerwono „Brak wiadomości specjalisty…”. Wyślij ją przed nagraniem z panelu specjalisty demo.
 
-Kroki z symulatorem poniżej zostają jako wariant awaryjny i do zrzutów ekranu.
+Symulator przydaje się do przećwiczenia scenariusza i wykonania zrzutów. Gdy Apple prosi o fizyczne urządzenie, potrzebne jest nagranie z telefonu.
 
 | Krok | Kto | Czas |
 |---|---|---|
@@ -195,18 +191,18 @@ Kroki z symulatorem poniżej zostają jako wariant awaryjny i do zrzutów ekranu
 | Runtime z najnowszym iOS **dla zwykłych iPhone'ów**: `xcrun simctl list runtimes -j` → supportedDeviceTypes. Stan na 20.11.2026: iOS 27.1 jest tylko dla „iPhone Duo” (także po `xcodebuild -downloadPlatform iOS`, 7,85 GB, niepotrzebne), więc najnowszy iOS dla zwykłego iPhone'a to **27.0 na iPhone 18 Pro** | agent | 1 min |
 | Nowy symulator „App Review iPhone 17 Pro” na tym runtime, `simctl install`, czysty start bez danych | agent | 2 min |
 | Nagranie `xcrun simctl io <udid> recordVideo --codec=h264 <plik>.mov`. Bartosz klika w oknie symulatora (w Xcode 27 to **DeviceHub.app** w `/Applications/Xcode.app/Contents/Applications/`, nie Simulator.app; pasek statusu: `simctl status_bar <udid> override --time 9:41 --batteryState charged --batteryLevel 100`) i wpisuje hasła (agent nie wpisuje haseł ani danych rejestracji na produkcji) | agent + Bartosz | ~10 min |
-| Kontrola filmu klatkami (start od uruchomienia, każdy wymagany krok widoczny), dopisanie do notatki, wgranie do Attachment, Resubmit za zgodą Bartosza | agent | ~10 min |
+| Kontrola próbnego filmu klatkami i ustalenie scenariusza nagrania na iPhonie | agent | ~10 min |
 
 **Scenariusz** (ok. 3–4 min, bez przyspieszania):
-1. Ekran główny symulatora → tap w ikonę aplikacji (nagranie zaczyna się PRZED uruchomieniem).
+1. Rozpocznij nagranie na ekranie głównym iPhone’a i uruchom aplikację z ikony.
 2. **Rejestracja:** Zaloguj → strona logowania firmy → „Rejestracja” → nowy adres e-mail i hasło → (potwierdzenie e-mail, jeśli Keycloak wymaga) → powrót do aplikacji.
 3. Konto bez zaproszenia: ekran „Poproś o zaproszenie” z kontaktem do firmy.
-4. **Usunięcie konta:** Więcej → Usuń konto → potwierdzenie → powrót do logowania. Konto testowe znika z produkcji.
+4. **Usunięcie konta** pokaż na osobnym, jednorazowym koncie testowym. Więcej → Usuń konto → potwierdzenie → powrót do logowania. Zachowaj aktywne konto recenzenta.
 5. **Logowanie** kontem demo z Sign-In Information.
 6. Funkcje: Start → Dieta (posiłek, przepis, lista zakupów) → Trening → Postępy → Ankiety → Czat.
 7. **Treści użytkowników (czat):** przytrzymanie wiadomości → „Zgłoś wiadomość” (anuluj); ikona „i” → „Zgłoś zachowanie”, „Zablokuj rozmowę” (pokazać, nie potwierdzać).
 8. Więcej → Usuń konto: pokazać ekran, nie usuwać konta demo.
-Płatnych treści brak, więc ten punkt opisujemy tylko w notatce.
+Jeżeli aplikacja klienta ma płatne funkcje, pokaż sposób dostępu do nich. W Notes opisz dostępne zakupy lub potwierdź ich brak.
 
 ## 7. Po publikacji w sklepach — zaproszenia w marce firmy
 Zaproszenia klientów od firmy z AKTYWNĄ aplikacją wychodzą w jej marce: nadawca = nazwa firmy (adres noreply@diecik.com),
