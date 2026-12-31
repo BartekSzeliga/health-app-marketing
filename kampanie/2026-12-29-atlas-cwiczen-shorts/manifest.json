@@ -1,0 +1,1168 @@
+{
+  "status": "ZAAKCEPTOWANE",
+  "kanal": "@Diecik",
+  "liczba": 165,
+  "pliki": [
+    {
+      "nazwa": "175-kolor.mp4",
+      "sha256": "a47d35abaa36ab86df1c5ffbb152b2005749c4edfddcc457d7ebbaf95694253c",
+      "szerokosc": 540,
+      "wysokosc": 960,
+      "sekundy": 3.7
+    },
+    {
+      "nazwa": "176-kolor.mp4",
+      "sha256": "dc1323e2ed055d318932712dfa7058f2ebbbf9c37d321970fd50894b59a87ad5",
+      "szerokosc": 540,
+      "wysokosc": 960,
+      "sekundy": 5.2
+    },
+    {
+      "nazwa": "177-kolor.mp4",
+      "sha256": "4dbeb1381cb217f65be746a80c7d5a92a294623e5f657d99143eef327933f8d8",
+      "szerokosc": 540,
+      "wysokosc": 960,
+      "sekundy": 3.766667
+    },
+    {
+      "nazwa": "178-kolor.mp4",
+      "sha256": "111886ca11a50784c2bd7b39467bd05374afe9e84f86817646208069dd79629b",
+      "szerokosc": 540,
+      "wysokosc": 960,
+      "sekundy": 3.866667
+    },
+    {
+      "nazwa": "179-kolor.mp4",
+      "sha256": "8671d870ee39a41c2c94d1450ff1da6033f3bd223c9d0e1690954cd65ceb2f98",
+      "szerokosc": 540,
+      "wysokosc": 960,
+      "sekundy": 3.1
+    },
+    {
+      "nazwa": "180-kolor.mp4",
+      "sha256": "8a41dd4639f82fdcb9e9a21d5ecfa420e993b9649ad03b94212316e896d6971a",
+      "szerokosc": 540,
+      "wysokosc": 960,
+      "sekundy": 3.833333
+    },
+    {
+      "nazwa": "181-kolor.mp4",
+      "sha256": "63bf9392ddcbc76033999fac5f12ac92377c73627e61806e38f362465f2736d7",
+      "szerokosc": 540,
+      "wysokosc": 960,
+      "sekundy": 3.866667
+    },
+    {
+      "nazwa": "182-kolor.mp4",
+      "sha256": "87a73e423c84c5a44964df9919271fb08454a848c7a3c5bccdb6a2cf33106c2e",
+      "szerokosc": 540,
+      "wysokosc": 960,
+      "sekundy": 3.7
+    },
+    {
+      "nazwa": "183-kolor.mp4",
+      "sha256": "f753db2b3e20e49c33f0a66acdc86f3ddcc72c1e89ec6cfd1d1fe979903adfb2",
+      "szerokosc": 540,
+      "wysokosc": 960,
+      "sekundy": 3.4
+    },
+    {
+      "nazwa": "184-kolor.mp4",
+      "sha256": "a924fc4ee15132f81f09f5915809935805d78a5357309f9adfa468b322fed63c",
+      "szerokosc": 540,
+      "wysokosc": 960,
+      "sekundy": 3.633333
+    },
+    {
+      "nazwa": "185-kolor.mp4",
+      "sha256": "6b7e0b18593fc1f000e3e8039a677e12bcced55c3e3e9d2f22362f5c579d0bb3",
+      "szerokosc": 540,
+      "wysokosc": 960,
+      "sekundy": 3.833333
+    },
+    {
+      "nazwa": "186-kolor.mp4",
+      "sha256": "dfff909fc464ffe209912a6725dd0eaba980ab1ea098403d149a3f9881711706",
+      "szerokosc": 540,
+      "wysokosc": 960,
+      "sekundy": 3.6
+    },
+    {
+      "nazwa": "187-kolor.mp4",
+      "sha256": "cfc881e01b85e768677bf231ec010011cd76c4de239bff1cc7f0067a340c5015",
+      "szerokosc": 540,
+      "wysokosc": 960,
+      "sekundy": 3.633333
+    },
+    {
+      "nazwa": "188-kolor.mp4",
+      "sha256": "36e10a3edc6e19fb77f4efb56b1454faa0ada9ba1d1df9f3f01fe442f640b50d",
+      "szerokosc": 540,
+      "wysokosc": 960,
+      "sekundy": 3.4
+    },
+    {
+      "nazwa": "189-kolor.mp4",
+      "sha256": "e0d9307d264f57a938e740fc9ac3d866876c957ab85650d0292bda187bb17dd9",
+      "szerokosc": 540,
+      "wysokosc": 960,
+      "sekundy": 3.5
+    },
+    {
+      "nazwa": "190-kolor.mp4",
+      "sha256": "494023138bc4d7b3d63e81efdbcc82d6c155c6f5054405295fac64c222a7710a",
+      "szerokosc": 540,
+      "wysokosc": 960,
+      "sekundy": 5.866667
+    },
+    {
+      "nazwa": "191-kolor.mp4",
+      "sha256": "4535844caf17c4e93e4c70849ec0eca8ae8eb1294219d1cb284d40a5eadaaa32",
+      "szerokosc": 540,
+      "wysokosc": 960,
+      "sekundy": 4.5
+    },
+    {
+      "nazwa": "192-kolor.mp4",
+      "sha256": "c84379434ffa9fdd8288e3deded9ec4731790492202d5d70877522fe1f05bda0",
+      "szerokosc": 540,
+      "wysokosc": 960,
+      "sekundy": 3.733333
+    },
+    {
+      "nazwa": "193-kolor.mp4",
+      "sha256": "6a40c0007a18639319a81317ebc91414e0698bdf04d507ed84aa479c12106e38",
+      "szerokosc": 540,
+      "wysokosc": 960,
+      "sekundy": 3.8
+    },
+    {
+      "nazwa": "194-kolor.mp4",
+      "sha256": "e688b958d2a61383e2e6326b766630344af5ef5602c7dacf987c42078b672343",
+      "szerokosc": 540,
+      "wysokosc": 960,
+      "sekundy": 4.6
+    },
+    {
+      "nazwa": "195-kolor.mp4",
+      "sha256": "1c8eaf9ab79dce9eee36a1dae8198276637e4a8f87254f8aaf0abc3f35886f7c",
+      "szerokosc": 540,
+      "wysokosc": 960,
+      "sekundy": 3.5
+    },
+    {
+      "nazwa": "196-kolor.mp4",
+      "sha256": "19e6feae1882f3576b4bafb45265b4121a713a421a5e54e4f2e709a93169df05",
+      "szerokosc": 540,
+      "wysokosc": 960,
+      "sekundy": 4.233333
+    },
+    {
+      "nazwa": "197-kolor.mp4",
+      "sha256": "b27fd302da1bcdecc6feffd6b42b99129129e9f7d82bb0a4c0aacd869b0ad669",
+      "szerokosc": 540,
+      "wysokosc": 960,
+      "sekundy": 5.266667
+    },
+    {
+      "nazwa": "198-kolor.mp4",
+      "sha256": "2b4a5c50db91002238f39bdfcba1437cbe57b83d288fcc870fb474a15da2823e",
+      "szerokosc": 540,
+      "wysokosc": 960,
+      "sekundy": 5.2
+    },
+    {
+      "nazwa": "199-kolor.mp4",
+      "sha256": "6847701b029edd20a9a6884f0422e725a20180d1c0e3f1f4b4aac26fc8738d9a",
+      "szerokosc": 540,
+      "wysokosc": 960,
+      "sekundy": 4.066667
+    },
+    {
+      "nazwa": "200-kolor.mp4",
+      "sha256": "05eefdbf0a55e07a5aea545fe2937b64ff3ef6ad56b9e7870e07dfe96b590947",
+      "szerokosc": 540,
+      "wysokosc": 960,
+      "sekundy": 3.8
+    },
+    {
+      "nazwa": "201-kolor.mp4",
+      "sha256": "6eee87bf1c1a917585f76e0bb064645765028d435314a0117850676bcd55a3ec",
+      "szerokosc": 540,
+      "wysokosc": 960,
+      "sekundy": 4.266667
+    },
+    {
+      "nazwa": "202-kolor.mp4",
+      "sha256": "699c2360c245106833ae104d69a4d3cda8e3db04ad7db9b0e4666e6a5244c087",
+      "szerokosc": 540,
+      "wysokosc": 960,
+      "sekundy": 3
+    },
+    {
+      "nazwa": "203-kolor.mp4",
+      "sha256": "70a9b274342e1a80623876d120fe833ba6f183063bb3b5e7aa8b83f57b766204",
+      "szerokosc": 540,
+      "wysokosc": 960,
+      "sekundy": 3.966667
+    },
+    {
+      "nazwa": "204-kolor.mp4",
+      "sha256": "8287f234725525ae49e7fc61c1cfc6e455f1b13c2ef33ffe6dc3850ff597f3f4",
+      "szerokosc": 540,
+      "wysokosc": 960,
+      "sekundy": 3.466667
+    },
+    {
+      "nazwa": "205-kolor.mp4",
+      "sha256": "2a2b33fd9deea9c7f07556be6b2816c9be06acadf4a7b27593698175e82902f4",
+      "szerokosc": 540,
+      "wysokosc": 960,
+      "sekundy": 4.866667
+    },
+    {
+      "nazwa": "206-kolor.mp4",
+      "sha256": "73b8faea45a8e2bb87c10a380fe0ad5d213b8aa96ef854f87768dc2472f38e0a",
+      "szerokosc": 540,
+      "wysokosc": 960,
+      "sekundy": 4.433333
+    },
+    {
+      "nazwa": "207-kolor.mp4",
+      "sha256": "9e2824db2719bcb14e5f5de4441234b83d93f45c0f3d623b6f1b253e68a49c1f",
+      "szerokosc": 540,
+      "wysokosc": 960,
+      "sekundy": 5.5
+    },
+    {
+      "nazwa": "208-kolor.mp4",
+      "sha256": "0afbc205944194e9480293d22d976f30e4946facccd1be1d911750cbd808e7e8",
+      "szerokosc": 540,
+      "wysokosc": 960,
+      "sekundy": 4.2
+    },
+    {
+      "nazwa": "209-kolor.mp4",
+      "sha256": "81e9707c8d708da1ed046b34994f136e0f46478852f4607e9f4010c816811d4f",
+      "szerokosc": 540,
+      "wysokosc": 960,
+      "sekundy": 4.033333
+    },
+    {
+      "nazwa": "210-kolor.mp4",
+      "sha256": "4dad01041429b9b290a4ea70d64b7d0917f39b65c2e75b53199875c0e476bfa3",
+      "szerokosc": 540,
+      "wysokosc": 960,
+      "sekundy": 3.666667
+    },
+    {
+      "nazwa": "211-kolor.mp4",
+      "sha256": "69e49739099eec9af331baf40fce5b4029b63ba18f49a424ee00d028590ef995",
+      "szerokosc": 540,
+      "wysokosc": 960,
+      "sekundy": 4.033333
+    },
+    {
+      "nazwa": "212-kolor.mp4",
+      "sha256": "01fb529164aab353535ae6413eb69c38267ec962a00e129e1de35a46b8f357ae",
+      "szerokosc": 540,
+      "wysokosc": 960,
+      "sekundy": 3.6
+    },
+    {
+      "nazwa": "213-kolor.mp4",
+      "sha256": "f0a4b5db1d96e29dd9ef4ee5851f1c695060a05368a20dbfadeebecb2431dde2",
+      "szerokosc": 540,
+      "wysokosc": 960,
+      "sekundy": 3.566667
+    },
+    {
+      "nazwa": "214-kolor.mp4",
+      "sha256": "b041a776974da6e30a5c0533677f7d074f4f26524279878e4a7aeb0d71c71b9c",
+      "szerokosc": 540,
+      "wysokosc": 960,
+      "sekundy": 4.5
+    },
+    {
+      "nazwa": "215-kolor.mp4",
+      "sha256": "de2c16630a97f8223696f6b3675f329f34796fc65200e8c00abeda3d336c9e0c",
+      "szerokosc": 540,
+      "wysokosc": 960,
+      "sekundy": 4
+    },
+    {
+      "nazwa": "216-kolor.mp4",
+      "sha256": "938b28449ed83629e0692c0f194d6823fd8385c515aeab17850eba8bd1d2414e",
+      "szerokosc": 540,
+      "wysokosc": 960,
+      "sekundy": 3.533333
+    },
+    {
+      "nazwa": "217-kolor.mp4",
+      "sha256": "91eb55992dab42812810f931b6a1008be3c20fec9d7376b8259dc23edd8a7d27",
+      "szerokosc": 540,
+      "wysokosc": 960,
+      "sekundy": 3.5
+    },
+    {
+      "nazwa": "218-kolor.mp4",
+      "sha256": "2d0a951c052276400bc1a31a0eb6955f2d30a968ea692f62bdae3fd26737ae90",
+      "szerokosc": 540,
+      "wysokosc": 960,
+      "sekundy": 3.666667
+    },
+    {
+      "nazwa": "219-kolor.mp4",
+      "sha256": "d97119a88504ae6b21491947562ace02d1e5c8e223b8278af8bd456e57fca23b",
+      "szerokosc": 540,
+      "wysokosc": 960,
+      "sekundy": 3.466667
+    },
+    {
+      "nazwa": "220-kolor.mp4",
+      "sha256": "c599293797854b94168a4ee7578fde2bc0d4148ba6dd67fbf47b7526640bfa97",
+      "szerokosc": 540,
+      "wysokosc": 960,
+      "sekundy": 3.666667
+    },
+    {
+      "nazwa": "221-kolor.mp4",
+      "sha256": "c9aa3101385cf0056dc7baeeb2ceb67ca80febe31edcf0b3a868e940e1901da9",
+      "szerokosc": 540,
+      "wysokosc": 960,
+      "sekundy": 3.966667
+    },
+    {
+      "nazwa": "222-kolor.mp4",
+      "sha256": "1c7cf8ce53e472da1a8994a24e8a233fa4506b20fe9f6468a5dd2786a52b339a",
+      "szerokosc": 540,
+      "wysokosc": 960,
+      "sekundy": 5.466667
+    },
+    {
+      "nazwa": "223-kolor.mp4",
+      "sha256": "46a40112e93c5e580b9b8a34455819f3d33f702b0a2c70afee0efd64c4907f43",
+      "szerokosc": 540,
+      "wysokosc": 960,
+      "sekundy": 4.166667
+    },
+    {
+      "nazwa": "224-kolor.mp4",
+      "sha256": "d7ccd18e134022e1113d5c4c5020957ee9af72f0215e6a8e8b8ad41aac42369f",
+      "szerokosc": 540,
+      "wysokosc": 960,
+      "sekundy": 4.6
+    },
+    {
+      "nazwa": "225-kolor.mp4",
+      "sha256": "294cb2bebfd87fa5ad6be5485c801e40662b1bd4a2d5df8b5e38f7ad3aa9ba73",
+      "szerokosc": 540,
+      "wysokosc": 960,
+      "sekundy": 4.566667
+    },
+    {
+      "nazwa": "226-kolor.mp4",
+      "sha256": "d941dee824ead13277f41687a5ec44a5d7f5be08a552ffc8f06c63d1c96109fe",
+      "szerokosc": 540,
+      "wysokosc": 960,
+      "sekundy": 5.2
+    },
+    {
+      "nazwa": "227-kolor.mp4",
+      "sha256": "67eb1bf374a17cd78e3fdbc34ba6582e3a1f03c2fd1170ded68b2ab7f32cfbf6",
+      "szerokosc": 540,
+      "wysokosc": 960,
+      "sekundy": 4.166667
+    },
+    {
+      "nazwa": "228-kolor.mp4",
+      "sha256": "cad902e87b029e21a38270ca26a3c5eadb7b14187b22f8de585bcbc647dcdc05",
+      "szerokosc": 540,
+      "wysokosc": 960,
+      "sekundy": 5
+    },
+    {
+      "nazwa": "229-kolor.mp4",
+      "sha256": "6203787c83e8559888c511474b7e8ccaa9a2c627cdb4e48a92b00bf92ddeab02",
+      "szerokosc": 540,
+      "wysokosc": 960,
+      "sekundy": 4.266667
+    },
+    {
+      "nazwa": "230-kolor.mp4",
+      "sha256": "19616fb0b1cb18380568bd5fee4a4815898a0d9a85a330ef5c67c734dc562031",
+      "szerokosc": 540,
+      "wysokosc": 960,
+      "sekundy": 4
+    },
+    {
+      "nazwa": "231-kolor.mp4",
+      "sha256": "a7127a8abe54219e5213acfdac0792ea07d71bb810ceb493f031e9175a340676",
+      "szerokosc": 540,
+      "wysokosc": 960,
+      "sekundy": 4.033333
+    },
+    {
+      "nazwa": "232-kolor.mp4",
+      "sha256": "832aa183a70674478ac56b6be868cba40ba8e89ee45ba102d61f581537145549",
+      "szerokosc": 540,
+      "wysokosc": 960,
+      "sekundy": 4.133333
+    },
+    {
+      "nazwa": "233-kolor.mp4",
+      "sha256": "e82d224fde284764b67a83a305d8f951e7d765ed8d0b9484f4faf1d1acf4a6fe",
+      "szerokosc": 540,
+      "wysokosc": 960,
+      "sekundy": 4
+    },
+    {
+      "nazwa": "234-kolor.mp4",
+      "sha256": "c3dfb37cb53424ccaa04b457c75df40301b2f342f16ac0dc01f95084028e365e",
+      "szerokosc": 540,
+      "wysokosc": 960,
+      "sekundy": 3.766667
+    },
+    {
+      "nazwa": "235-kolor.mp4",
+      "sha256": "90c4440ea68616d3ee2b271c1ee962a4d0f005c94ef55c8fb8aefc2641acdaa4",
+      "szerokosc": 540,
+      "wysokosc": 960,
+      "sekundy": 4
+    },
+    {
+      "nazwa": "236-kolor.mp4",
+      "sha256": "1642f1bf1f294acc6231967c789ecc64367b51ae038c28a2dbbf95694975dbc7",
+      "szerokosc": 540,
+      "wysokosc": 960,
+      "sekundy": 4.066667
+    },
+    {
+      "nazwa": "237-kolor.mp4",
+      "sha256": "640f7dd387a2fe6e92ed129e275c9a402d466d0184d2e429c4be53be6a239f37",
+      "szerokosc": 540,
+      "wysokosc": 960,
+      "sekundy": 3.9
+    },
+    {
+      "nazwa": "238-kolor.mp4",
+      "sha256": "89f3b933567f46cd05ed7a31a6ac0b1b9edcdfa3c4e94c6e91354c2da1cdd3be",
+      "szerokosc": 540,
+      "wysokosc": 960,
+      "sekundy": 3.733333
+    },
+    {
+      "nazwa": "239-kolor.mp4",
+      "sha256": "7ebbc15e035c066463af85268bc9c15ed6876d21bd4c976e14d3f3ea41586e06",
+      "szerokosc": 540,
+      "wysokosc": 960,
+      "sekundy": 3.833333
+    },
+    {
+      "nazwa": "240-kolor.mp4",
+      "sha256": "8d9dc95e6109fc6e4318e753b813f26a5a054178c01dd27355a8addb0dd5f80c",
+      "szerokosc": 540,
+      "wysokosc": 960,
+      "sekundy": 3.766667
+    },
+    {
+      "nazwa": "241-kolor.mp4",
+      "sha256": "e2d96bc6e35e39f11f4c005008dcd447e0f1ab9f8f66151820873f2b15eedb34",
+      "szerokosc": 540,
+      "wysokosc": 960,
+      "sekundy": 3.833333
+    },
+    {
+      "nazwa": "242-kolor.mp4",
+      "sha256": "258c6160a5aeeac7231334e4bc61a067393d4d6e27d581cb751493fbf31fdcf1",
+      "szerokosc": 540,
+      "wysokosc": 960,
+      "sekundy": 4
+    },
+    {
+      "nazwa": "243-kolor.mp4",
+      "sha256": "16dd5533de72382d77182aca34e56fbc2d10dbfb49dbbae1a234add56c03b36b",
+      "szerokosc": 540,
+      "wysokosc": 960,
+      "sekundy": 4.033333
+    },
+    {
+      "nazwa": "244-kolor.mp4",
+      "sha256": "a1cb4155b3f677522663f2779e0ea3ebd2f5be12391b161f60af107d53428f77",
+      "szerokosc": 540,
+      "wysokosc": 960,
+      "sekundy": 3.133333
+    },
+    {
+      "nazwa": "245-kolor.mp4",
+      "sha256": "b78cfa4db51076ac07984b3187cfb466b5068cb1b2e917b2e87d5cd48ab1ba18",
+      "szerokosc": 540,
+      "wysokosc": 960,
+      "sekundy": 3.733333
+    },
+    {
+      "nazwa": "246-kolor.mp4",
+      "sha256": "dba28921a6d2d46acae8cf8446104269123b2aeb85b11267fabb2688b5aab540",
+      "szerokosc": 540,
+      "wysokosc": 960,
+      "sekundy": 3.933333
+    },
+    {
+      "nazwa": "247-kolor.mp4",
+      "sha256": "bc523dcbee4ebda3070089cbefe1efa59d367329bf276664d438708c33db9c5b",
+      "szerokosc": 540,
+      "wysokosc": 960,
+      "sekundy": 4.1
+    },
+    {
+      "nazwa": "248-kolor.mp4",
+      "sha256": "65226cf02879bf47f79d4bb605199cb5449935763d9395009ab184ed895c2e2c",
+      "szerokosc": 540,
+      "wysokosc": 960,
+      "sekundy": 3.733333
+    },
+    {
+      "nazwa": "249-kolor.mp4",
+      "sha256": "158621bc0565f8262dbb0abe25cb00ec857f704363e17b46e9bd818e69046b6e",
+      "szerokosc": 540,
+      "wysokosc": 960,
+      "sekundy": 3.933333
+    },
+    {
+      "nazwa": "250-kolor.mp4",
+      "sha256": "4933046bc899d1215416f36a2002d5071249a2893b2c8f13e5bf9d57e4af1580",
+      "szerokosc": 540,
+      "wysokosc": 960,
+      "sekundy": 3.466667
+    },
+    {
+      "nazwa": "251-kolor.mp4",
+      "sha256": "795379e40ea3e723fada5c4e7d47ab8c3fabcf9666348a6b3c7750dec417467d",
+      "szerokosc": 540,
+      "wysokosc": 960,
+      "sekundy": 3.333333
+    },
+    {
+      "nazwa": "252-kolor.mp4",
+      "sha256": "1a995a861faf6e1818e367648c4be6dd228cf1bb2a164446c2fdbaa5ad1a17c4",
+      "szerokosc": 540,
+      "wysokosc": 960,
+      "sekundy": 3.3
+    },
+    {
+      "nazwa": "253-kolor.mp4",
+      "sha256": "d4d8b3b28291e71bb2d4c751c6bb15194b53b00da1d911e6b33e4f6bf013048c",
+      "szerokosc": 540,
+      "wysokosc": 960,
+      "sekundy": 3.633333
+    },
+    {
+      "nazwa": "254-kolor.mp4",
+      "sha256": "c8ebad5a29803de415406afd8867545b3ab53774a1cf413a5a2b2a14b7589c7a",
+      "szerokosc": 540,
+      "wysokosc": 960,
+      "sekundy": 3.633333
+    },
+    {
+      "nazwa": "255-kolor.mp4",
+      "sha256": "5f5a643813b3db281b9e07924df9d9abe53e1adc2db90d41ee74deca4735e27b",
+      "szerokosc": 540,
+      "wysokosc": 960,
+      "sekundy": 4.033333
+    },
+    {
+      "nazwa": "256-kolor.mp4",
+      "sha256": "f72212e5dd8649b7907024c10a02e645915c52ff9625e05387ab38fe6df4ba01",
+      "szerokosc": 540,
+      "wysokosc": 960,
+      "sekundy": 4.033333
+    },
+    {
+      "nazwa": "257-kolor.mp4",
+      "sha256": "b0ccb035fdac95be7254dfd928c6d333abb2f9aa4d8628c6a2f296fb72ff6886",
+      "szerokosc": 540,
+      "wysokosc": 960,
+      "sekundy": 3.8
+    },
+    {
+      "nazwa": "258-kolor.mp4",
+      "sha256": "c18ec66b8c3330668d51bed49939a46b8ad387912dc5ab811161f92700e90c9e",
+      "szerokosc": 540,
+      "wysokosc": 960,
+      "sekundy": 3.666667
+    },
+    {
+      "nazwa": "259-kolor.mp4",
+      "sha256": "816a269fd014e31e42292ea1354b320d6a4de7e447cb4cad616f328489f0cbc5",
+      "szerokosc": 540,
+      "wysokosc": 960,
+      "sekundy": 3.833333
+    },
+    {
+      "nazwa": "260-kolor.mp4",
+      "sha256": "a3466f6248efa895bf7d649f14048944805e3d02271ba070f1f9ddb166472325",
+      "szerokosc": 540,
+      "wysokosc": 960,
+      "sekundy": 5.3
+    },
+    {
+      "nazwa": "261-kolor.mp4",
+      "sha256": "5c3b5604d7ff39c1f04c6a17f8b96f7e9a5d84ac609896868398bb2593435245",
+      "szerokosc": 540,
+      "wysokosc": 960,
+      "sekundy": 3.7
+    },
+    {
+      "nazwa": "262-kolor.mp4",
+      "sha256": "4ef4d42b6cac219339897799bbc5ad1ec432fc9c0648ac80df9b3ce01f3c6d83",
+      "szerokosc": 540,
+      "wysokosc": 960,
+      "sekundy": 4.1
+    },
+    {
+      "nazwa": "263-kolor.mp4",
+      "sha256": "7a939df19d0c5dbd2e9e1110db4835e6a0b988cce8f9ceccb3e1f5a0792a44af",
+      "szerokosc": 540,
+      "wysokosc": 960,
+      "sekundy": 3.433333
+    },
+    {
+      "nazwa": "264-kolor.mp4",
+      "sha256": "2172107ce1f2aaf0f5ee71518d502b802455684aac8313d77211020c7dee2c02",
+      "szerokosc": 540,
+      "wysokosc": 960,
+      "sekundy": 3.266667
+    },
+    {
+      "nazwa": "265-kolor.mp4",
+      "sha256": "20d1c18156bf95e4502cf1aec6aa014f808765266a3a7ea263d7e8cb806e9fa4",
+      "szerokosc": 540,
+      "wysokosc": 960,
+      "sekundy": 3.666667
+    },
+    {
+      "nazwa": "266-kolor.mp4",
+      "sha256": "7b8ca09fcd6b7af2b087dbb62b4cc025634d0a25caf729f4357c1ff19cb5c4c7",
+      "szerokosc": 540,
+      "wysokosc": 960,
+      "sekundy": 3.666667
+    },
+    {
+      "nazwa": "267-kolor.mp4",
+      "sha256": "ff15f9ed653ec2741557ccdaba29ae1f9036f0d0f273b4ef1e4ba1a83478952b",
+      "szerokosc": 540,
+      "wysokosc": 960,
+      "sekundy": 3.833333
+    },
+    {
+      "nazwa": "268-kolor.mp4",
+      "sha256": "9dae7689cb79d7ba61117a611875618bcd250090c7345674e83573fce5f6e398",
+      "szerokosc": 540,
+      "wysokosc": 960,
+      "sekundy": 3.366667
+    },
+    {
+      "nazwa": "269-kolor.mp4",
+      "sha256": "3f75a7c231075637825d78efa1827558688eebbe5392d1e6cd4dee900da559da",
+      "szerokosc": 540,
+      "wysokosc": 960,
+      "sekundy": 3.366667
+    },
+    {
+      "nazwa": "270-kolor.mp4",
+      "sha256": "c20a080ca46baf46ee86f92ab6538a74d49e4383c5bf35467290d4e89118504e",
+      "szerokosc": 540,
+      "wysokosc": 960,
+      "sekundy": 3.366667
+    },
+    {
+      "nazwa": "271-kolor.mp4",
+      "sha256": "7fa45ef2c9cc49f983199801f22ddfa2033a14a79c4d7c147ec11196fe50657e",
+      "szerokosc": 540,
+      "wysokosc": 960,
+      "sekundy": 3.633333
+    },
+    {
+      "nazwa": "272-kolor.mp4",
+      "sha256": "6ce8cfdd3448a1b3efddbe9d2b106fef44a660c5a25a13a49d4a131809b737f3",
+      "szerokosc": 540,
+      "wysokosc": 960,
+      "sekundy": 5.633333
+    },
+    {
+      "nazwa": "273-kolor.mp4",
+      "sha256": "2f7bb646fd46440d101bafa2d858520abdbdcd6f43b727c2b5b8aceb79300196",
+      "szerokosc": 540,
+      "wysokosc": 960,
+      "sekundy": 3.733333
+    },
+    {
+      "nazwa": "274-kolor.mp4",
+      "sha256": "51e684bbac35fdf20d8163d3519cfc6e9a605d788180171b0813be811555ce1a",
+      "szerokosc": 540,
+      "wysokosc": 960,
+      "sekundy": 5.266667
+    },
+    {
+      "nazwa": "275-kolor.mp4",
+      "sha256": "e19e02166d58354e4fae65464af0d7d179ce3675a5fcb080b1e089f786d17c53",
+      "szerokosc": 540,
+      "wysokosc": 960,
+      "sekundy": 3.633333
+    },
+    {
+      "nazwa": "276-kolor.mp4",
+      "sha256": "7d81313b242f7a16c2b71b1ab39685bb5e29ac3664130f333b6ce2fe50078ed1",
+      "szerokosc": 540,
+      "wysokosc": 960,
+      "sekundy": 3.6
+    },
+    {
+      "nazwa": "277-kolor.mp4",
+      "sha256": "fe6992c5f644cee991f22faea0940bf7ada4de78c633ea432619be1aa5268e37",
+      "szerokosc": 540,
+      "wysokosc": 960,
+      "sekundy": 5.466667
+    },
+    {
+      "nazwa": "278-kolor.mp4",
+      "sha256": "c05ad4e63d3e32ce55a5e21d532df97b4153e295d4c9f052f4b071aa37c28d00",
+      "szerokosc": 540,
+      "wysokosc": 960,
+      "sekundy": 3.633333
+    },
+    {
+      "nazwa": "279-kolor.mp4",
+      "sha256": "0f462b3d4b49b3589e39eab73695fe89fcf284cd02e9702b17b9c567f3718a70",
+      "szerokosc": 540,
+      "wysokosc": 960,
+      "sekundy": 5.3
+    },
+    {
+      "nazwa": "280-kolor.mp4",
+      "sha256": "5ed7071d9cbda9e0eeba23cdf6846ab7f5fbeb72555f508c3967883aeb095f02",
+      "szerokosc": 540,
+      "wysokosc": 960,
+      "sekundy": 3.933333
+    },
+    {
+      "nazwa": "281-kolor.mp4",
+      "sha256": "ff1a66ae0c44d6ed8cd05bf56a434e2743a2eba30ec01319b6ee05d859beb6e8",
+      "szerokosc": 540,
+      "wysokosc": 960,
+      "sekundy": 3.633333
+    },
+    {
+      "nazwa": "282-kolor.mp4",
+      "sha256": "378a903c6a072d6a84c23ca64efbbbdc2c066a01f713f79b47d4caacd175c8eb",
+      "szerokosc": 540,
+      "wysokosc": 960,
+      "sekundy": 3.466667
+    },
+    {
+      "nazwa": "283-kolor.mp4",
+      "sha256": "35e03788a1067991bd65a9c08fdb766d6b60cc501203b7a8474603e2175de4af",
+      "szerokosc": 540,
+      "wysokosc": 960,
+      "sekundy": 3.733333
+    },
+    {
+      "nazwa": "284-kolor.mp4",
+      "sha256": "f627d3e717ae844ce937864f5af3649d9c31ef887b0a7044ed9dd18981d0fed5",
+      "szerokosc": 540,
+      "wysokosc": 960,
+      "sekundy": 3.633333
+    },
+    {
+      "nazwa": "285-kolor.mp4",
+      "sha256": "ba60aa2bd6dbd207c3457308da18ef6d0e837b15ab8c188208ecfa850b673dbb",
+      "szerokosc": 540,
+      "wysokosc": 960,
+      "sekundy": 3.7
+    },
+    {
+      "nazwa": "286-kolor.mp4",
+      "sha256": "198153f6e6addd1eb836890a7c802bf9cf94d75e2d25b816b9aadd700394ec82",
+      "szerokosc": 540,
+      "wysokosc": 960,
+      "sekundy": 3.7
+    },
+    {
+      "nazwa": "287-kolor.mp4",
+      "sha256": "83acf8630c274cc974ba6c7b0f2bf04480ebcabe43a2f0074939bac1b866faf4",
+      "szerokosc": 540,
+      "wysokosc": 960,
+      "sekundy": 3.666667
+    },
+    {
+      "nazwa": "288-kolor.mp4",
+      "sha256": "15ee699a9899e84d6acf236a089d5effc37e9c8ea66cdabdf97e30f9ebf026f3",
+      "szerokosc": 540,
+      "wysokosc": 960,
+      "sekundy": 3.7
+    },
+    {
+      "nazwa": "289-kolor.mp4",
+      "sha256": "68401470ecf3d1ab3b011ef8d998ea955d32d325c057083feb50e4b0f6bb30f6",
+      "szerokosc": 540,
+      "wysokosc": 960,
+      "sekundy": 3.7
+    },
+    {
+      "nazwa": "290-kolor.mp4",
+      "sha256": "32cf3439ec54a4967c5cb9988df484440be4cd7868b8499a05cd25ac804b8629",
+      "szerokosc": 540,
+      "wysokosc": 960,
+      "sekundy": 3.5
+    },
+    {
+      "nazwa": "291-kolor.mp4",
+      "sha256": "d3c88c9c387192230cc8d5177c879ad082198ff9320331afce816f0e95b5bb50",
+      "szerokosc": 540,
+      "wysokosc": 960,
+      "sekundy": 3.933333
+    },
+    {
+      "nazwa": "292-kolor.mp4",
+      "sha256": "976e9dc4bc85410d757a221867f01715bb9cc39209a00e8093c41dbf871909da",
+      "szerokosc": 540,
+      "wysokosc": 960,
+      "sekundy": 3.866667
+    },
+    {
+      "nazwa": "293-kolor.mp4",
+      "sha256": "5a465b979a3f5879a669b9026ab24e17301ce398463de330b127488e9411b5ed",
+      "szerokosc": 540,
+      "wysokosc": 960,
+      "sekundy": 3.666667
+    },
+    {
+      "nazwa": "294-kolor.mp4",
+      "sha256": "26cc9c08d4a978c1dade2824c636349bc27d9e888bbc3f6777020c6f2bd18945",
+      "szerokosc": 540,
+      "wysokosc": 960,
+      "sekundy": 3.7
+    },
+    {
+      "nazwa": "295-kolor.mp4",
+      "sha256": "5f53700c96a875d8960bdefe535a28db86dd161b388376f845148a7b0596fab3",
+      "szerokosc": 540,
+      "wysokosc": 960,
+      "sekundy": 3.7
+    },
+    {
+      "nazwa": "296-kolor.mp4",
+      "sha256": "7692761d58cf6da1af6a5e2b72c41f2f686b6512cece903bff61d6cecd787332",
+      "szerokosc": 540,
+      "wysokosc": 960,
+      "sekundy": 3.966667
+    },
+    {
+      "nazwa": "297-kolor.mp4",
+      "sha256": "2743a0d73d107bfd7dea88b9ce25bbdd0fa2335364c0d423fd2a338643d8771b",
+      "szerokosc": 540,
+      "wysokosc": 960,
+      "sekundy": 3.633333
+    },
+    {
+      "nazwa": "298-kolor.mp4",
+      "sha256": "b753dc468e306f87e2d3c05c80679b5a7f8cea4e0ab9a0ef7e88b15413e2f243",
+      "szerokosc": 540,
+      "wysokosc": 960,
+      "sekundy": 3.666667
+    },
+    {
+      "nazwa": "299-kolor.mp4",
+      "sha256": "d44685a15a4b0ea1bbe58cc78bb031ca12c59101f5019a484e96ee89f3ce5136",
+      "szerokosc": 540,
+      "wysokosc": 960,
+      "sekundy": 3.8
+    },
+    {
+      "nazwa": "300-kolor.mp4",
+      "sha256": "7594bbc9ffb63a2c92dab2724fa7fc7408ef0446c083accac287d3191780dec9",
+      "szerokosc": 540,
+      "wysokosc": 960,
+      "sekundy": 3.8
+    },
+    {
+      "nazwa": "301-kolor.mp4",
+      "sha256": "7fa5c69d5742728ab3e12c6e62094e7f4993382ae69ced4f2fdd2655416ac577",
+      "szerokosc": 540,
+      "wysokosc": 960,
+      "sekundy": 5.1
+    },
+    {
+      "nazwa": "302-kolor.mp4",
+      "sha256": "f8beb92ff531eea139a455a094bea878d57aa019bc7729d2a61b06088a63be23",
+      "szerokosc": 540,
+      "wysokosc": 960,
+      "sekundy": 3.466667
+    },
+    {
+      "nazwa": "303-kolor.mp4",
+      "sha256": "b18e2168fe5462bb77ffe9bfd393891d907df6060cd27172fc5651c37b39b6a0",
+      "szerokosc": 540,
+      "wysokosc": 960,
+      "sekundy": 3.533333
+    },
+    {
+      "nazwa": "304-kolor.mp4",
+      "sha256": "2a6cb5d96a1d35284784b27fd497281bd380cce1f206a9b1fb73d41c215b1cd9",
+      "szerokosc": 540,
+      "wysokosc": 960,
+      "sekundy": 3.7
+    },
+    {
+      "nazwa": "305-kolor.mp4",
+      "sha256": "cffbd8794f08b02747515567521b2a1700064ecc9e386568d6287852c024b787",
+      "szerokosc": 540,
+      "wysokosc": 960,
+      "sekundy": 3.633333
+    },
+    {
+      "nazwa": "306-kolor.mp4",
+      "sha256": "5ae40b518ef12ab89474bb8b75755a7326dd486b98a6ff8cffbc7dc3eeb802df",
+      "szerokosc": 540,
+      "wysokosc": 960,
+      "sekundy": 3.7
+    },
+    {
+      "nazwa": "307-kolor.mp4",
+      "sha256": "6bd9583777860eb6179263571b6c4c0c6ff09118effd062b5ec8bd49993aad2d",
+      "szerokosc": 540,
+      "wysokosc": 960,
+      "sekundy": 3.633333
+    },
+    {
+      "nazwa": "308-kolor.mp4",
+      "sha256": "8d1b49f8116405f027cc5a0786f9c2cbeaaf7b180c15cff9c26a47f2ea4272aa",
+      "szerokosc": 540,
+      "wysokosc": 960,
+      "sekundy": 3.7
+    },
+    {
+      "nazwa": "309-kolor.mp4",
+      "sha256": "63f7fbd49ef79ace9b5a01763be8f3c45c0299c884899ad29c6766311c03d165",
+      "szerokosc": 540,
+      "wysokosc": 960,
+      "sekundy": 3.666667
+    },
+    {
+      "nazwa": "310-kolor.mp4",
+      "sha256": "aad63ba2dd84f544e371efe3ec882b50cff71039f4eb4864febb6e462bdb23e0",
+      "szerokosc": 540,
+      "wysokosc": 960,
+      "sekundy": 3.733333
+    },
+    {
+      "nazwa": "311-kolor.mp4",
+      "sha256": "7a5db92cb8edffa7419845e2d5f7695083ca454917bc2b4f2c116cf74b3b0538",
+      "szerokosc": 540,
+      "wysokosc": 960,
+      "sekundy": 3.666667
+    },
+    {
+      "nazwa": "312-kolor.mp4",
+      "sha256": "bb66fbee1240314169d2f5412a181a27513eacfdf45442fb03cd62b41d679f52",
+      "szerokosc": 540,
+      "wysokosc": 960,
+      "sekundy": 3.7
+    },
+    {
+      "nazwa": "313-kolor.mp4",
+      "sha256": "b846aaaa71099817617e9193f5fb850f18ec7aadeaf6fec93bf1e7e9249159d7",
+      "szerokosc": 540,
+      "wysokosc": 960,
+      "sekundy": 3.7
+    },
+    {
+      "nazwa": "314-kolor.mp4",
+      "sha256": "6ef2153fd87f5acf35bbf5d62b84dfbbbd62f97d5e3485a98cf9a7b6b24a96d7",
+      "szerokosc": 540,
+      "wysokosc": 960,
+      "sekundy": 3.533333
+    },
+    {
+      "nazwa": "315-kolor.mp4",
+      "sha256": "056dd1935ce8d23e10194b712d725513889ac48d2493a052d770c768fa5a8001",
+      "szerokosc": 540,
+      "wysokosc": 960,
+      "sekundy": 3.766667
+    },
+    {
+      "nazwa": "316-kolor.mp4",
+      "sha256": "3fc1724e3efc9362f8b75932a8dc04230cf9d9aff6c02c881975b58f0c326934",
+      "szerokosc": 540,
+      "wysokosc": 960,
+      "sekundy": 4.9
+    },
+    {
+      "nazwa": "317-kolor.mp4",
+      "sha256": "be516ed1e8d7bda544c5b68a2aedf2d8f9e956219267c6009d563eb887dbe3cf",
+      "szerokosc": 540,
+      "wysokosc": 960,
+      "sekundy": 5.166667
+    },
+    {
+      "nazwa": "318-kolor.mp4",
+      "sha256": "3fe1ea4472f648c0cd82a4ad43de1329a59fb9f28328803e5a98cc63ca419a57",
+      "szerokosc": 540,
+      "wysokosc": 960,
+      "sekundy": 5.033333
+    },
+    {
+      "nazwa": "319-kolor.mp4",
+      "sha256": "3fb116a3690666baf26c469ffbbc69311c474336abe3250e59461817b2e78022",
+      "szerokosc": 540,
+      "wysokosc": 960,
+      "sekundy": 5.133333
+    },
+    {
+      "nazwa": "320-kolor.mp4",
+      "sha256": "9cfa82b51b896fc036ff324ecbd6a96ceea952557a6c7d444a053ea57e3db9f8",
+      "szerokosc": 540,
+      "wysokosc": 960,
+      "sekundy": 5.866667
+    },
+    {
+      "nazwa": "321-kolor.mp4",
+      "sha256": "c1dba319d4a837adea49abd36dd58cea3260f0b47d9226a010345b743eb70677",
+      "szerokosc": 540,
+      "wysokosc": 960,
+      "sekundy": 3.9
+    },
+    {
+      "nazwa": "322-kolor.mp4",
+      "sha256": "43ad6312704594878105b161abf149ab96c254ff9243b060606b0af519cb1f95",
+      "szerokosc": 540,
+      "wysokosc": 960,
+      "sekundy": 5.1
+    },
+    {
+      "nazwa": "323-kolor.mp4",
+      "sha256": "ceceb219b6dec9ebb4917178c01ac7afd5b02bb836cf6fad806058d4343206c5",
+      "szerokosc": 540,
+      "wysokosc": 960,
+      "sekundy": 3.8
+    },
+    {
+      "nazwa": "324-kolor.mp4",
+      "sha256": "0125fc13a60e299f2f53dcfc37832ee14b3b0bd647f968a16cc77a0d66ab34ae",
+      "szerokosc": 540,
+      "wysokosc": 960,
+      "sekundy": 3.966667
+    },
+    {
+      "nazwa": "325-kolor.mp4",
+      "sha256": "0f6642cd256a8a38f6084b7253ee5e25dc425148cc99690cce4af2b04bd9f449",
+      "szerokosc": 540,
+      "wysokosc": 960,
+      "sekundy": 5.233333
+    },
+    {
+      "nazwa": "326-kolor.mp4",
+      "sha256": "873d8566ebd86c25762d843ae00e36939a2e1b4cd424ab089572818740d99fbf",
+      "szerokosc": 540,
+      "wysokosc": 960,
+      "sekundy": 4.8
+    },
+    {
+      "nazwa": "327-kolor.mp4",
+      "sha256": "a457b21b7a0f576a3846420930600410f4698f6ce44443a71778e5291c10ea94",
+      "szerokosc": 540,
+      "wysokosc": 960,
+      "sekundy": 4.833333
+    },
+    {
+      "nazwa": "328-kolor.mp4",
+      "sha256": "1c458d1d00b7bf05e748f2ffe097c14704a4718d5304c6c9dc0009612b68a402",
+      "szerokosc": 540,
+      "wysokosc": 960,
+      "sekundy": 4.8
+    },
+    {
+      "nazwa": "329-kolor.mp4",
+      "sha256": "81da6e9f7640912eb9f2cd4f83669835250da072ea36bba5be0924e8a1af12bc",
+      "szerokosc": 540,
+      "wysokosc": 960,
+      "sekundy": 4.8
+    },
+    {
+      "nazwa": "330-kolor.mp4",
+      "sha256": "27b8b69512d92ac129d861fc8f305beabfda6bd23c65e3a0f67a4d3e5e8d7fec",
+      "szerokosc": 540,
+      "wysokosc": 960,
+      "sekundy": 4.1
+    },
+    {
+      "nazwa": "331-kolor.mp4",
+      "sha256": "16a3c3e99be4defd896f3ec8aa68ed8e985018d1c13e229d11bb2dd9129839ed",
+      "szerokosc": 540,
+      "wysokosc": 960,
+      "sekundy": 4.866667
+    },
+    {
+      "nazwa": "332-kolor.mp4",
+      "sha256": "b572d15ec49640cd3257521df51084af887546436aba9a3213681b77aa66ff6a",
+      "szerokosc": 540,
+      "wysokosc": 960,
+      "sekundy": 4.8
+    },
+    {
+      "nazwa": "333-kolor.mp4",
+      "sha256": "5e6f1ce668472a67b54eaf854cd492b9fa52fa8af968f3cd7bd2cf176d4869fd",
+      "szerokosc": 540,
+      "wysokosc": 960,
+      "sekundy": 4.866667
+    },
+    {
+      "nazwa": "334-kolor.mp4",
+      "sha256": "6f7d4369f2228e9b1ad42aa2841b6945d262b460ce6783d6c76852a6796a7a60",
+      "szerokosc": 540,
+      "wysokosc": 960,
+      "sekundy": 4.366667
+    },
+    {
+      "nazwa": "335-kolor.mp4",
+      "sha256": "1cc20ef336488252039b0cdea6a2e25e461670ac4a9c7b4ca7b2bc73d2ee1ace",
+      "szerokosc": 540,
+      "wysokosc": 960,
+      "sekundy": 1.733333
+    },
+    {
+      "nazwa": "336-kolor.mp4",
+      "sha256": "c1e688735f44aaa0c53dac7288ad86814f7c2c52ebaf078078f32abdf3164971",
+      "szerokosc": 540,
+      "wysokosc": 960,
+      "sekundy": 4.4
+    },
+    {
+      "nazwa": "337-kolor.mp4",
+      "sha256": "a51c7fd415459afdaf6b44c413249015300c1aa2d4aabbe599a691bbb1feb120",
+      "szerokosc": 540,
+      "wysokosc": 960,
+      "sekundy": 2.666667
+    },
+    {
+      "nazwa": "338-kolor.mp4",
+      "sha256": "12d87defc780600d2c62c738490da1bad31a303bb707e268ff4dfab1ebb9f8ed",
+      "szerokosc": 540,
+      "wysokosc": 960,
+      "sekundy": 1.666667
+    },
+    {
+      "nazwa": "339-kolor.mp4",
+      "sha256": "f79e2664857cfdc29692fe2976fbbca352485ee73c4caddd61f24ecc37c19a98",
+      "szerokosc": 540,
+      "wysokosc": 960,
+      "sekundy": 3.966667
+    }
+  ],
+  "definicja": "7c73789eec8a047ab354b792f8873cb07ea2e1f6bcce254402094c3927a761b2",
+  "akceptacja": {
+    "zakres": "Filmy źródłowe MP4",
+    "data": "2026-12-29T10:46:35.379Z",
+    "cytat": "dobra akceptuej wszystkie"
+  }
+}

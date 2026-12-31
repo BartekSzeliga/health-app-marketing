@@ -7,7 +7,8 @@ import http from 'node:http';
 import path from 'node:path';
 import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { Blad, NARZEDZIE, REPO, listaKampanii, sha256, uruchom, wzgledna, zapiszJson, znajdzKampanie } from './src/wspolne.mjs';
+import { Blad, NARZEDZIE, REPO, czytajJson, listaKampanii, sha256, uruchom, wzgledna, zapiszJson, znajdzKampanie } from './src/wspolne.mjs';
+import { akceptujShorts, przygotujShorts, wystawShorts } from './src/shorts.mjs';
 import { FORMATY, wczytajKampanie } from './src/kampania.mjs';
 import { wymagajFontow } from './src/motyw.mjs';
 import { planszaKontaktowa, renderujWszystkie, zapiszGrafike } from './src/grafika.mjs';
@@ -23,6 +24,8 @@ const POMOC = `reklama — paczki reklam Diecik z jednego pliku kampanii
 
   ./reklama nowa <nazwa> [--typ instalacje|specjalista|firma|post] [--z <kampania>]
         zakłada kampanie/RRRR-MM-DD-<nazwa>/ z szablonu albo jako kopię istniejącej
+  ./reklama shorts <kampania> --z <folder> [--sprawdz]
+        weryfikuje sumy i opisy gotowych Shorts, bez --sprawdz kopiuje je bez zmian
   ./reklama lista                       kampanie i ich status
   ./reklama kadr <kampania> <źródło> [x y szer wys]
         zrzut z siatką współrzędnych; z prostokątem pokazuje też sam wycinek
@@ -317,8 +320,29 @@ async function usunKlatki(k) {
   await fsp.rm(path.join(k.katalog, 'qa', 'klatki'), { recursive: true, force: true });
 }
 
+async function udostepnijWGicie(k) {
+  // Od akceptacji gotowe pliki są częścią repo: dopisujemy wyjątek w .gitignore (tylko dla prawdziwych kampanii).
+  if (k.katalog.startsWith(path.join(REPO, 'kampanie') + path.sep)) {
+    const gitignore = path.join(REPO, '.gitignore');
+    await fsp.writeFile(gitignore, wpuscDoGita(await fsp.readFile(gitignore, 'utf8'), k.id));
+  }
+}
+
+async function kampaniaShorts(argument) {
+  const katalog = znajdzKampanie(argument);
+  const k = await czytajJson(path.join(katalog, 'kampania.json'));
+  return k.typ === 'shorts' ? { id: path.basename(katalog), katalog } : null;
+}
+
 async function komendaAkceptuj(argument, flagi) {
   if (!argument || typeof flagi.cytat !== 'string') throw new Blad('Użycie: ./reklama akceptuj <kampania> --cytat "słowa Bartosza". Akceptację zapisujemy tylko po jego wyraźnej zgodzie.');
+  const shorts = await kampaniaShorts(argument);
+  if (shorts) {
+    await akceptujShorts(shorts.katalog, flagi.cytat);
+    await udostepnijWGicie(shorts);
+    console.log("Zapisano akceptację filmów. Publikacja wymaga osobnego polecenia Bartosza.");
+    return;
+  }
   const k = await kampania(argument);
   const manifest = await czytajManifest(k);
   if (!manifest) throw new Blad(`Kampania „${k.id}” nie ma paczki. Najpierw: ./reklama buduj ${k.id}`);
@@ -335,16 +359,18 @@ async function komendaAkceptuj(argument, flagi) {
   await zapiszJson(path.join(k.katalog, 'qa/zip.json'), zip);
   await zbudujPodglad(k, manifest.pliki, 'ZAAKCEPTOWANE', nazwaZip);
   await usunKlatki(k);
-  // Od akceptacji gotowe pliki są częścią repo: dopisujemy wyjątek w .gitignore (tylko dla prawdziwych kampanii).
-  if (k.katalog.startsWith(path.join(REPO, 'kampanie') + path.sep)) {
-    const gitignore = path.join(REPO, '.gitignore');
-    await fsp.writeFile(gitignore, wpuscDoGita(await fsp.readFile(gitignore, 'utf8'), k.id));
-  }
+  await udostepnijWGicie(k);
   console.log(`Zapisano akceptację kampanii „${k.id}”. Paczka jest zamrożona; wgranie i publikacja nadal wymagają osobnej zgody Bartosza.`);
 }
 
 async function komendaWystaw(argument) {
   if (!argument) throw new Blad('Użycie: ./reklama wystaw <kampania>');
+  const shorts = await kampaniaShorts(argument);
+  if (shorts) {
+    const ile = await wystawShorts(shorts.katalog);
+    console.log(`W ${pokaz(DO_OBEJRZENIA)}/ jest teraz ${ile} filmów.`);
+    return;
+  }
   const k = await kampania(argument);
   const manifest = await czytajManifest(k);
   if (!manifest) throw new Blad(`Kampania „${k.id}” nie ma paczki. Najpierw: ./reklama buduj ${k.id}`);
@@ -386,6 +412,7 @@ const { pozycyjne, flagi } = argumenty(reszta);
 try {
   if (!komenda || komenda === 'pomoc' || komenda === '--help' || komenda === '-h') console.log(POMOC);
   else if (komenda === 'nowa') await komendaNowa(pozycyjne, flagi);
+  else if (komenda === 'shorts') await przygotujShorts(znajdzKampanie(pozycyjne[0]), flagi.z, flagi.sprawdz);
   else if (komenda === 'lista') await komendaLista();
   else if (komenda === 'kadr') await komendaKadr(pozycyjne);
   else if (komenda === 'sprawdz') await komendaSprawdz(pozycyjne[0]);

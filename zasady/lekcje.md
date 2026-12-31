@@ -5,6 +5,10 @@ z 29.09–21.10.2026 i część o filmach produktowych) oraz z dokumentów pacze
 
 Format wpisu: **data — temat.** Co się stało (jego słowa, jeśli są). → Reguła.
 
+## 2026-12
+
+- **30.12 — dobór ćwiczeń w Shorts.** W kolejnej partii Atlasu Bartosz poprosił o maszyny lub klasyczne ruchy ze sztangą. → Dobieraj materiały także według sprzętu. Przy przekładaniu filmów zachowaj ich oryginalne numery, tytuły i opisy.
+
 ## 2026-11
 
 - **29.11 — mail partnerski: za krótki opis produktu i zbyt sztywna oferta.** („Diecik w skrócie chcialbym zebys bardziej rozbudowal”,
